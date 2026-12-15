@@ -51,6 +51,7 @@ if [[ -n "$PY" ]]; then
   if "$PY" -c "import tomllib, sys; [tomllib.load(open(p,'rb')) for p in sys.argv[1:]]" \
       "$REPO_DIR/.chezmoidata.toml" \
       "$REPO_DIR/.chezmoidata/dependencies.toml" \
+      "$REPO_DIR/.chezmoidata/yazi.toml" \
       "$REPO_DIR/dot_config/starship/starship.toml" 2>/dev/null; then
     ok "TOML configs valid"
   else

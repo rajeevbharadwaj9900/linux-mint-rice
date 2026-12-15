@@ -1,0 +1,13 @@
+/**
+ * Blue Lock: Isagi Yoichi (Pitch-Black Midnight Navy + Electric Cyan-Blue - Translucent Glass)
+ **/
+
+* {
+    background:       #05070dcc;
+    background-solid: #03050aff;
+    background-alt:   #0e1526bf;
+    foreground:       #f0f7ffff;
+    selected:         #0ea5e9ff;
+    active:           #2563ebff;
+    urgent:           #f43f5eff;
+}

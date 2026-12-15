@@ -22,9 +22,12 @@ mark_active() {
   fi
 }
 
-current_theme="$(cat "$STATE_DIR/theme" 2>/dev/null || echo 'catppuccin-mocha')"
-current_bar="$(cat "$STATE_DIR/bar-layout" 2>/dev/null || echo 'sleek')"
-current_effects="$(cat "$STATE_DIR/effects" 2>/dev/null || echo 'full')"
+current_theme="$(tr -d '[:space:]' < "$STATE_DIR/theme" 2>/dev/null || true)"
+current_theme="${current_theme:-catppuccin-mocha}"
+current_bar="$(tr -d '[:space:]' < "$STATE_DIR/bar-layout" 2>/dev/null || true)"
+current_bar="${current_bar:-sleek}"
+current_effects="$(tr -d '[:space:]' < "$STATE_DIR/effects" 2>/dev/null || true)"
+current_effects="${current_effects:-full}"
 
 main_choice=$(printf '%s\n' \
   "󰏘  Theme Preset (${current_theme})" \
@@ -45,7 +48,10 @@ case "$main_choice" in
       "$(mark_active rose-pine "$current_theme")rose-pine            │ Rosé Pine Twilight Glass" \
       "$(mark_active ddlc "$current_theme")ddlc                 │ DDLC Dark Clubroom (Sakura Pink & Emerald)" \
       "$(mark_active bleach-yhwach "$current_theme")bleach-yhwach        │ Bleach Soul King Yhwach (Pure Monochrome B&W)" \
-      "$(mark_active sasuke "$current_theme")sasuke               │ Naruto Sasuke (Susanoo Purple & Rinnegan)" | \
+      "$(mark_active sasuke "$current_theme")sasuke               │ Naruto Sasuke (Susanoo Purple & Rinnegan)" \
+      "$(mark_active onimusha "$current_theme")onimusha             │ Onimusha Samanosuke (Red-Purple & Crimson)" \
+      "$(mark_active isagi "$current_theme")isagi                │ Blue Lock Isagi Yoichi (Electric Blue & Black)" \
+      "$(mark_active gojo "$current_theme")gojo                 │ JJK Satoru Gojo (Limitless Purple & Six Eyes)" | \
       rofi_menu "Theme" "Choose desktop theme across i3, Polybar, Rofi, Kitty, Dunst & btop")
     clean="${pick#✓ }"
     clean="${clean#  }"
@@ -67,7 +73,7 @@ case "$main_choice" in
     while IFS= read -r f; do
       styles+=("${f#$HOME/.config/rofi/launchers/}")
     done < <(find "$HOME/.config/rofi/launchers" -maxdepth 2 -type f -name 'style-*.rasi' \
-      \( -path '*/type-1/*' -o -path '*/type-2/*' -o -path '*/type-3/*' -o -path '*/type-4/*' \) | sort -V)
+      \( -path '*/type-1/*' -o -path '*/type-2/*' -o -path '*/type-3/*' \) | sort -V)
     pick=$(printf '%s\n' "${styles[@]}" | rofi_menu "Launcher" "Select theme-synced Rofi launcher template")
     [[ -n "$pick" ]] && "$SWITCHER" --launcher "$pick"
     ;;

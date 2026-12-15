@@ -5,12 +5,25 @@ if command -v networkmanager_dmenu >/dev/null 2>&1; then
   exec networkmanager_dmenu "$@"
 fi
 
-ROFI_THEME="$HOME/.config/rofi/launchers/type-1/style-6.rasi"
+ROFI_THEME=""
+STATE_STYLE="${XDG_CONFIG_HOME:-$HOME/.config}/ui-theme/rofi-launcher"
+if [[ -r "$STATE_STYLE" ]]; then
+  cand="$HOME/.config/rofi/launchers/$(tr -d '[:space:]' < "$STATE_STYLE")"
+  [[ -f "$cand" ]] && ROFI_THEME="$cand"
+fi
+if [[ -z "$ROFI_THEME" && -f "$HOME/.config/rofi/launchers/type-1/style-6.rasi" ]]; then
+  ROFI_THEME="$HOME/.config/rofi/launchers/type-1/style-6.rasi"
+fi
+if [[ -z "$ROFI_THEME" ]]; then
+  ROFI_THEME="$(find "$HOME/.config/rofi/launchers" -maxdepth 2 -type f -name 'style-*.rasi' 2>/dev/null | sort -V | head -n1 || true)"
+fi
+THEME_ARGS=()
+[[ -n "$ROFI_THEME" ]] && THEME_ARGS=(-theme "$ROFI_THEME")
 
 rofi_menu() {
   local prompt="$1"
   local mesg="$2"
-  rofi -dmenu -i -p "$prompt" -mesg "$mesg" -theme "$ROFI_THEME" \
+  rofi -dmenu -i -p "$prompt" -mesg "$mesg" "${THEME_ARGS[@]}" \
     -theme-str 'inputbar { children: [ "textbox-prompt-colon", "prompt", "entry" ]; } prompt { padding: 4px 10px; border-radius: 6px; background-color: @selected; text-color: @background-solid; }'
 }
 
@@ -82,7 +95,7 @@ case "$choice" in
     if nmcli connection up id "$ssid" >/dev/null 2>&1; then
       notify-send -a "Network" "Connected" "$ssid" 2>/dev/null || true
     else
-      pass="$(rofi -dmenu -password -p "Password" -mesg "Enter Wi-Fi passphrase for $ssid" -theme "$ROFI_THEME" \
+      pass="$(rofi -dmenu -password -p "Password" -mesg "Enter Wi-Fi passphrase for $ssid" "${THEME_ARGS[@]}" \
         -theme-str 'listview { lines: 0; } inputbar { children: [ "textbox-prompt-colon", "prompt", "entry" ]; } prompt { padding: 4px 10px; border-radius: 6px; background-color: @selected; text-color: @background-solid; }')"
       [[ -n "$pass" ]] || exit 0
       if nmcli dev wifi connect "$ssid" password "$pass" >/dev/null 2>&1; then

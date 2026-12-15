@@ -139,6 +139,10 @@ element normal.normal {
     background-color:            transparent;
     text-color:                  @foreground;
 }
+element alternate.normal {
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
 element selected.normal {
     background-color:            transparent;
     text-color:                  @foreground;
@@ -176,7 +180,7 @@ error-message {
     text-color:                  @foreground;
 }
 textbox {
-    background-color:            @background;
+    background-color:            transparent;
     text-color:                  @foreground;
     vertical-align:              0.5;
     horizontal-align:            0.0;

@@ -14,6 +14,9 @@ A complete X11 workstation & rice managed with [chezmoi](https://www.chezmoi.io/
     - `ddlc` — **Doki Doki Literature Club** Dark Clubroom (`#0e0910` void, sakura pink `#ff6b9d` & Monika emerald `#34d399`)
     - `bleach-yhwach` — **Bleach Soul King Yhwach** Pure Monochrome (`#040405` void, crisp white `#ffffff` & silver `#d4d4d8`, 4K B&W wallpaper)
     - `sasuke` — **Naruto Sasuke** Midnight Void (`#06040c` void, Susanoo purple `#a855f7` & Rinnegan violet `#c084fc`, 4K wallpaper)
+    - `onimusha` — **Onimusha (Samanosuke Akechi)** Obsidian Plum (`#09040b` void, royal red-purple `#9d174d`/`#7e22ce` & crimson `#ef4444`/`#dc2626`, 4K wallpaper)
+    - `isagi` — **Blue Lock Isagi Yoichi** Midnight Navy (`#05070d` pitch-black navy, electric cyan-blue `#0ea5e9` & deep cobalt `#2563eb`, 4K wallpaper)
+    - `gojo` — **Jujutsu Kaisen Satoru Gojo** Void-Indigo (`#090714` void, Limitless violet `#a855f7`/`#9333ea` & Six Eyes neon blue `#38bdf8`/`#3b82f6`, 4K wallpaper)
   - **4 Polybar Layouts**: `sleek` (full-width translucent top bar with CPU/RAM stats), `floating` (detached pill bar with accent border), `minimal` (clean floating island with CPU/RAM), `telemetry` (top bar + bottom CPU/GPU bar)
   - **Rofi Launcher & Powermenu Style Pickers** across bundled templates
   - **Visual Thumbnail Wallpaper Picker** (`Super + Shift + W`)

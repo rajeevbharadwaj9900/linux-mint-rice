@@ -77,6 +77,33 @@ case "$THEME" in
     WRONG_HEX="f43f5eff"
     TEXT_HEX="f5f3ffff"
     ;;
+  onimusha)
+    BG_HEX="09040b"
+    RING_HEX="3d1b47ff"
+    INSIDE_HEX="0f0612cc"
+    KEY_HEX="ef4444ff"
+    VERIFY_HEX="9d174dff"
+    WRONG_HEX="dc2626ff"
+    TEXT_HEX="fdf2f8ff"
+    ;;
+  isagi)
+    BG_HEX="05070d"
+    RING_HEX="1c2a4aff"
+    INSIDE_HEX="0e1526cc"
+    KEY_HEX="0ea5e9ff"
+    VERIFY_HEX="2563ebff"
+    WRONG_HEX="f43f5eff"
+    TEXT_HEX="f0f7ffff"
+    ;;
+  gojo)
+    BG_HEX="090714"
+    RING_HEX="2e2259ff"
+    INSIDE_HEX="150f29cc"
+    KEY_HEX="a855f7ff"
+    VERIFY_HEX="38bdf8ff"
+    WRONG_HEX="f43f5eff"
+    TEXT_HEX="f5f3ffff"
+    ;;
   *)
     BG_HEX="1e1e2e"
     RING_HEX="313244ff"

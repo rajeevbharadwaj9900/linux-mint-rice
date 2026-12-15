@@ -3,9 +3,22 @@
 set -euo pipefail
 
 cfg="$HOME/.config/i3/config"
-theme="$HOME/.config/rofi/launchers/type-1/style-6.rasi"
+theme=""
+state_style="${XDG_CONFIG_HOME:-$HOME/.config}/ui-theme/rofi-launcher"
+if [[ -r "$state_style" ]]; then
+  cand="$HOME/.config/rofi/launchers/$(tr -d '[:space:]' < "$state_style")"
+  [[ -f "$cand" ]] && theme="$cand"
+fi
+if [[ -z "$theme" && -f "$HOME/.config/rofi/launchers/type-1/style-6.rasi" ]]; then
+  theme="$HOME/.config/rofi/launchers/type-1/style-6.rasi"
+fi
+if [[ -z "$theme" ]]; then
+  theme="$(find "$HOME/.config/rofi/launchers" -maxdepth 2 -type f -name 'style-*.rasi' 2>/dev/null | sort -V | head -n1 || true)"
+fi
+theme_args=()
+[[ -n "$theme" ]] && theme_args=(-theme "$theme")
 
-python3 - "$cfg" <<'PY' | rofi -dmenu -i -p "  Keybinds" -theme "$theme" \
+python3 - "$cfg" <<'PY' | rofi -dmenu -i -p "  Keybinds" "${theme_args[@]}" \
   -theme-str 'window {width: 780px;} listview {lines: 14;} element-text {font: "JetBrainsMono Nerd Font 10";}' >/dev/null || true
 import os, re, sys
 

@@ -13,6 +13,9 @@ THEMES=(
   "ddlc"
   "bleach-yhwach"
   "sasuke"
+  "onimusha"
+  "isagi"
+  "gojo"
 )
 
 notify_ui() {
@@ -115,6 +118,24 @@ apply_theme() {
       btop_theme="$HOME/.config/btop/themes/sasuke.theme"
       wp_default="$HOME/.config/wallpapers/sasuke.jpg"
       update_cava_colors "#422e7a" "#818cf8" "#a78bfa" "#a855f7" "#c084fc" "#d8b4fe" "#f5f3ff" "#f43f5e"
+      ;;
+    onimusha)
+      kitty_src="$HOME/.config/kitty/themes/onimusha.conf"
+      btop_theme="$HOME/.config/btop/themes/onimusha.theme"
+      wp_default="$HOME/.config/wallpapers/onimusha.png"
+      update_cava_colors "#542561" "#7e22ce" "#9d174d" "#be185d" "#db2777" "#dc2626" "#ef4444" "#fb7185"
+      ;;
+    isagi)
+      kitty_src="$HOME/.config/kitty/themes/isagi.conf"
+      btop_theme="$HOME/.config/btop/themes/isagi.theme"
+      wp_default="$HOME/.config/wallpapers/isagi.png"
+      update_cava_colors "#1c2a4a" "#1d4ed8" "#2563eb" "#3b82f6" "#0ea5e9" "#38bdf8" "#7dd3fc" "#f0f7ff"
+      ;;
+    gojo)
+      kitty_src="$HOME/.config/kitty/themes/gojo.conf"
+      btop_theme="$HOME/.config/btop/themes/gojo.theme"
+      wp_default="$HOME/.config/wallpapers/gojo.png"
+      update_cava_colors "#2e2259" "#3b82f6" "#38bdf8" "#9333ea" "#a855f7" "#c084fc" "#e0e7ff" "#f43f5e"
       ;;
     *)
       echo "Unknown theme: $theme" >&2
@@ -288,7 +309,7 @@ set_rofi_style() {
 
 case "${1:-}" in
   --theme) apply_theme "${2:?missing theme}" ;;
-  catppuccin-mocha|ultra-instinct|goku-ssj4|tokyo-night|rose-pine|ddlc|bleach-yhwach|sasuke) apply_theme "$1" ;;
+  catppuccin-mocha|ultra-instinct|goku-ssj4|tokyo-night|rose-pine|ddlc|bleach-yhwach|sasuke|onimusha|isagi|gojo) apply_theme "$1" ;;
   --cycle) cycle_theme ;;
   --list) printf '%s\n' "${THEMES[@]}" ;;
   --current) cat "$STATE_DIR/theme" 2>/dev/null || echo "catppuccin-mocha" ;;
@@ -306,10 +327,13 @@ case "${1:-}" in
   --ddlc) apply_theme "ddlc" ;;
   --bleach-yhwach|--yhwach) apply_theme "bleach-yhwach" ;;
   --sasuke) apply_theme "sasuke" ;;
+  --onimusha) apply_theme "onimusha" ;;
+  --isagi) apply_theme "isagi" ;;
+  --gojo) apply_theme "gojo" ;;
   *)
     cat <<EOF
 Usage: $(basename "$0") [OPTION]
-  --theme <catppuccin-mocha|ultra-instinct|goku-ssj4|tokyo-night|rose-pine|ddlc|bleach-yhwach|sasuke>
+  --theme <catppuccin-mocha|ultra-instinct|goku-ssj4|tokyo-night|rose-pine|ddlc|bleach-yhwach|sasuke|onimusha|isagi|gojo>
   --cycle | --list | --current
   --bar <sleek|floating|minimal|telemetry>
   --launcher <type-N/style-M.rasi>

@@ -46,6 +46,15 @@ case "$THEME" in
   sasuke)
     DEFAULT_WP="$WP_DIR/sasuke.jpg"
     ;;
+  onimusha)
+    DEFAULT_WP="$WP_DIR/onimusha.png"
+    ;;
+  isagi)
+    DEFAULT_WP="$WP_DIR/isagi.png"
+    ;;
+  gojo)
+    DEFAULT_WP="$WP_DIR/gojo.png"
+    ;;
   *)
     DEFAULT_WP="$WP_DIR/catppuccin-wallpaper-25-hq.png"
     ;;

@@ -96,4 +96,13 @@ echo "Active UI theme: $(cat "$STATE_DIR/theme" 2>/dev/null || echo 'catppuccin-
 echo "Active bar layout: $(cat "$STATE_DIR/bar-layout" 2>/dev/null || echo 'sleek (default)')"
 echo "Active compositor profile: $(cat "$STATE_DIR/effects" 2>/dev/null || echo 'full (default)')"
 
+if [[ -r "$STATE_DIR/rofi-launcher" ]]; then
+  rl="$(tr -d '[:space:]' < "$STATE_DIR/rofi-launcher")"
+  [[ -n "$rl" && ! -f "$HOME/.config/rofi/launchers/$rl" ]] && warn "Selected Rofi launcher missing: $rl (reset via ui-menu.sh)"
+fi
+if [[ -r "$STATE_DIR/rofi-powermenu" ]]; then
+  rp="$(tr -d '[:space:]' < "$STATE_DIR/rofi-powermenu")"
+  [[ -n "$rp" && ! -f "$HOME/.config/rofi/powermenu/$rp" ]] && warn "Selected Rofi powermenu missing: $rp (reset via ui-menu.sh)"
+fi
+
 exit "$ERRORS"

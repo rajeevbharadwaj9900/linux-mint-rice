@@ -1,0 +1,13 @@
+/**
+ * Onimusha (Obsidian Plum-Black + Royal Red-Purple & Crimson - Translucent Glass)
+ **/
+
+* {
+    background:       #09040bcc;
+    background-solid: #040205ff;
+    background-alt:   #1a0c20bf;
+    foreground:       #fdf2f8ff;
+    selected:         #ef4444ff;
+    active:           #9d174dff;
+    urgent:           #dc2626ff;
+}

@@ -23,7 +23,7 @@ CONF_MINIMAL="$HOME/.config/picom/picom-minimal.conf"
 CONF_COMPAT="/tmp/picom-compat-${UID}.conf"
 
 PICOM_VER_RAW="$(picom --version 2>/dev/null | head -n1 || true)"
-PICOM_MAJOR="$(sed -nE 's/^v?([0-9]+).*/\1/p' <<< "$PICOM_VER_RAW")"
+PICOM_MAJOR="$(sed -nE 's/^[^0-9]*([0-9]+).*/\1/p' <<< "$PICOM_VER_RAW")"
 PICOM_MAJOR="${PICOM_MAJOR:-10}"
 
 prepare_config() {
@@ -32,9 +32,9 @@ prepare_config() {
     printf '%s\n' "$src"
     return 0
   fi
-  # Strip picom v12-only `animations = (...);` and `animations-exclude = [...];` for Debian/Mint picom < 12
+  # Strip picom v12-only blocks (`animations = (...)`, `rules = (...)`, `animations-exclude = [...]`) for picom < 12
   awk '
-    /^animations[[:space:]]*=[[:space:]]*\(/ { skip_paren=1; next }
+    /^(animations|rules)[[:space:]]*=[[:space:]]*\(/ { skip_paren=1; next }
     skip_paren { if (/^\)[;]?[[:space:]]*$/) skip_paren=0; next }
     /^animations-exclude[[:space:]]*=[[:space:]]*\[/ { skip_brack=1; next }
     skip_brack { if (/^\][;]?[[:space:]]*$/) skip_brack=0; next }
@@ -49,7 +49,9 @@ launch_picom() {
   if (( PICOM_MAJOR < 10 )) && picom --help 2>&1 | grep -q -- '--experimental-backends'; then
     extra+=(--experimental-backends)
   fi
-  picom -b "${extra[@]}" --config "$cfg" >/dev/null 2>&1
+  picom -b ${extra[@]+"${extra[@]}"} --config "$cfg" >/dev/null 2>&1 || return 1
+  sleep 0.2
+  pgrep -u "$UID" -x picom >/dev/null 2>&1
 }
 
 if [[ "$EFFECTS" == "minimal" && -f "$CONF_MINIMAL" ]]; then
@@ -58,9 +60,11 @@ if [[ "$EFFECTS" == "minimal" && -f "$CONF_MINIMAL" ]]; then
   exit $?
 fi
 
-cfg="$(prepare_config "$CONF_FULL")"
-if launch_picom "$cfg"; then
-  exit 0
+if [[ -f "$CONF_FULL" ]]; then
+  cfg="$(prepare_config "$CONF_FULL")"
+  if launch_picom "$cfg"; then
+    exit 0
+  fi
 fi
 
 # Fallback to xrender minimal profile if GLX fails (e.g. headless/broken GPU driver)

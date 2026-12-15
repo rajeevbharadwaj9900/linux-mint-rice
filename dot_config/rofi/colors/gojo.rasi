@@ -1,0 +1,13 @@
+/**
+ * Jujutsu Kaisen: Satoru Gojo (Void-Indigo + Limitless Purple & Six Eyes Blue - Translucent Glass)
+ **/
+
+* {
+    background:       #090714cc;
+    background-solid: #030208ff;
+    background-alt:   #150f29bf;
+    foreground:       #f5f3ffff;
+    selected:         #a855f7ff;
+    active:           #38bdf8ff;
+    urgent:           #f43f5eff;
+}

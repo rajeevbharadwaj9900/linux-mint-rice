@@ -26,7 +26,7 @@ fi
 
 if command -v yazi >/dev/null 2>&1 && ! pgrep -u "$UID" -f '^kitty --class yazi-scrtch' >/dev/null 2>&1; then
   if command -v zsh >/dev/null 2>&1; then
-    kitty --class 'yazi-scrtch' zsh -ic "exec y" &
+    env LAUNCH_YAZI=1 kitty --class 'yazi-scrtch' &
   else
     kitty --class 'yazi-scrtch' yazi &
   fi
