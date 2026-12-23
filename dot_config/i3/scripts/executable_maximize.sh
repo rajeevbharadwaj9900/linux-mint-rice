@@ -28,10 +28,11 @@ def find_focused(node, output=None, workspace=None):
         workspace = node
     if node.get("focused"):
         return node, output, workspace
-    for child in node.get("nodes", []) + node.get("floating_nodes", []):
-        res = find_focused(child, output, workspace)
-        if res[0] is not None:
-            return res
+    for key in ("nodes", "floating_nodes"):
+        for child in node.get(key) or ():
+            res = find_focused(child, output, workspace)
+            if res[0] is not None:
+                return res
     return None, None, None
 
 

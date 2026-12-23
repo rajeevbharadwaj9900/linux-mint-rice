@@ -65,7 +65,7 @@ def parse_file(path):
             if m:
                 mode = m.group(1)
                 continue
-            m = re.match(r"\s*bindsym\s+(?:--release\s+)?(\S+)\s+(.+)", line)
+            m = re.match(r"\s*bindsym\s+(?:(?:--release|--whole-window)\s+)*(\S+)\s+(.+)", line)
             if not m:
                 continue
             keys, action = m.group(1), m.group(2)

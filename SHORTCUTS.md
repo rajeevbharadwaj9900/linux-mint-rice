@@ -69,19 +69,19 @@ Scope: i3 (including the resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE
 
 | Keys | Action |
 | --- | --- |
-| `Super+h` | Focus left |
-| `Super+j` | Focus down |
-| `Super+k` | Focus up |
-| `Super+l` | Focus right |
+| `Super+Left` | Focus left |
+| `Super+Down` | Focus down |
+| `Super+Up` | Focus up |
+| `Super+Right` | Focus right |
 
 ### Move focused window
 
 | Keys | Action |
 | --- | --- |
-| `Super+Shift+h` | Move window left |
-| `Super+Shift+j` | Move window down |
-| `Super+Shift+k` | Move window up |
-| `Super+Shift+l` | Move window right |
+| `Super+Shift+Left` | Move window left |
+| `Super+Shift+Down` | Move window down |
+| `Super+Shift+Up` | Move window up |
+| `Super+Shift+Right` | Move window right |
 
 ### Split orientation
 

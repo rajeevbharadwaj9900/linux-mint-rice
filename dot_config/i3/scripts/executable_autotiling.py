@@ -60,10 +60,11 @@ def rpc(conn: socket.socket, msg_type: int, payload: bytes = b"") -> object:
 def find_focused(node: dict, parent: dict | None = None) -> tuple[dict | None, dict | None]:
     if node.get("focused"):
         return node, parent
-    for child in node.get("nodes", []) + node.get("floating_nodes", []):
-        res = find_focused(child, node)
-        if res[0] is not None:
-            return res
+    for key in ("nodes", "floating_nodes"):
+        for child in node.get(key) or ():
+            res = find_focused(child, node)
+            if res[0] is not None:
+                return res
     return None, None
 
 

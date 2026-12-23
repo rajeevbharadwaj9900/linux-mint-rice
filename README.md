@@ -102,8 +102,8 @@ To roll back to your exact pre-install configs:
 
 | Action | Keybind |
 | --- | --- |
-| Focus window (left / down / up / right) | `Super + H / J / K / L` |
-| Move window (left / down / up / right) | `Super + Shift + H / J / K / L` |
+| Focus window (left / down / up / right) | `Super + Left / Down / Up / Right` |
+| Move window (left / down / up / right) | `Super + Shift + Left / Down / Up / Right` |
 | Kill focused window | `Super + Q` |
 | Split horizontal / vertical | `Super + X` / `Super + Z` |
 | Layout: stacking / tabbed / toggle split | `Super + Shift + S` / `Super + Shift + T` / `Super + Shift + E` |
