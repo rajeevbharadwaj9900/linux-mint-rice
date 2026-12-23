@@ -62,6 +62,8 @@ Scope: i3 (including the resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE
 | `Super+F1` | Live keybind cheatsheet |
 | `Super+F2` | Rice doctor (kitty) |
 | `Print Screen` | Rofi: screenshot menu |
+| `Super+Shift+p` | Rofi: screenshot menu |
+| `Super+Shift+s` | Rofi: screenshot menu (--area) |
 | `Super+Alt+v` | Rofi: volume mixer |
 | `Super+n` | Network menu |
 
@@ -101,7 +103,7 @@ Scope: i3 (including the resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE
 
 | Keys | Action |
 | --- | --- |
-| `Super+Shift+s` | Stacked layout (i3-autolayout) |
+| `Super+Shift+a` | Stacked layout (i3-autolayout) |
 | `Super+Shift+t` | Tabbed layout (i3-autolayout) |
 | `Super+Shift+e` | Toggle split layout |
 

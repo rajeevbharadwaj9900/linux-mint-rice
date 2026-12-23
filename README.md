@@ -91,7 +91,8 @@ To roll back to your exact pre-install configs:
 | Clipboard History | `Super + C` |
 | Network Menu / Audio Output Switcher | `Super + N` / `Super + Alt + V` (or right-click bar volume) |
 | Power Menu | `Super + P` |
-| Screenshot | `Print` |
+| Area Screenshot (direct drag-select + copy) | `Super + Shift + S` |
+| Screenshot Menu (desktop/area/window/timer) | `Super + Shift + P` or `Print` |
 | UI Studio (Themes / Layouts / Effects) | `Super + T` |
 | Visual Wallpaper Picker (thumbnails) | `Super + Shift + W` |
 | Notification History (Dunst) | `Super + Shift + N` |
@@ -106,7 +107,7 @@ To roll back to your exact pre-install configs:
 | Move window (left / down / up / right) | `Super + Shift + Left / Down / Up / Right` |
 | Kill focused window | `Super + Q` |
 | Split horizontal / vertical | `Super + X` / `Super + Z` |
-| Layout: stacking / tabbed / toggle split | `Super + Shift + S` / `Super + Shift + T` / `Super + Shift + E` |
+| Layout: stacking / tabbed / toggle split | `Super + Shift + A` / `Super + Shift + T` / `Super + Shift + E` |
 | Maximize (keep top bar) / Fullscreen | `Super + Shift + M` / `Super + Shift + F` |
 | Toggle floating (keyboard / mouse) | `Super + Shift + Space` / `Super + Middle-click` |
 | Switch focus between tiled & floating | `Super + Alt + Space` |

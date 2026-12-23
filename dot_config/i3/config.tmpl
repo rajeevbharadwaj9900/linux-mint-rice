@@ -175,6 +175,8 @@ bindsym $mod+Shift+b exec --no-startup-id polybar-msg cmd toggle
 bindsym $mod+F1 exec --no-startup-id ~/.config/i3/scripts/cheatsheet.sh
 bindsym $mod+F2 exec --no-startup-id kitty --hold -e ~/.config/scripts/ui/doctor.sh
 bindsym Print exec --no-startup-id ~/.config/rofi/scripts/screenshot
+bindsym $mod+Shift+p exec --no-startup-id ~/.config/rofi/scripts/screenshot
+bindsym --release $mod+Shift+s exec --no-startup-id ~/.config/rofi/scripts/screenshot --area
 bindsym $mod+$alt+v exec --no-startup-id ~/.config/rofi/scripts/volume
 bindsym $mod+n exec --no-startup-id ~/.config/scripts/ui/network-menu.sh
 
@@ -199,7 +201,7 @@ bindsym $mod+Shift+f fullscreen toggle
 bindsym $mod+Shift+m exec --no-startup-id ~/.config/i3/scripts/maximize.sh
 
 # Container layout (uses i3-autolayout if available, else native i3 layout)
-bindsym $mod+Shift+s exec --no-startup-id sh -c 'command -v i3-autolayout >/dev/null 2>&1 && exec i3-autolayout stackmode --file-layout /tmp/i3-autolayout-stacked.save || exec i3-msg "layout stacking"'
+bindsym $mod+Shift+a exec --no-startup-id sh -c 'command -v i3-autolayout >/dev/null 2>&1 && exec i3-autolayout stackmode --file-layout /tmp/i3-autolayout-stacked.save || exec i3-msg "layout stacking"'
 bindsym $mod+Shift+t exec --no-startup-id sh -c 'command -v i3-autolayout >/dev/null 2>&1 && exec i3-autolayout tabmode --file-layout /tmp/i3-autolayout-tabbed.save || exec i3-msg "layout tabbed"'
 bindsym $mod+Shift+e layout toggle split
 

@@ -1,12 +1,49 @@
 #!/usr/bin/env bash
 set -u
 
-source "$HOME/.config/rofi/applets/shared/theme.bash"
-theme="$type/$style"
-
 pic_dir=$(xdg-user-dir PICTURES 2>/dev/null || true)
 [[ -z "$pic_dir" ]] && pic_dir="$HOME/Pictures"
 dir="${pic_dir}/Screenshots"
+
+notify_msg() {
+  if command -v dunstify >/dev/null 2>&1; then
+    dunstify -u low --replace=699 "$1"
+  elif command -v notify-send >/dev/null 2>&1; then
+    notify-send -u low -h "string:x-dunst-stack-tag:screenshot" "$1"
+  fi
+}
+
+time=$(date +%Y-%m-%d-%H-%M-%S)
+filepath="${dir}/Screenshot_${time}.png"
+mkdir -p "$dir"
+
+copy_shot() {
+  if command -v xclip >/dev/null 2>&1; then
+    tee "$filepath" | xclip -selection clipboard -t image/png
+  else
+    cat > "$filepath"
+  fi
+}
+
+if ! command -v maim >/dev/null 2>&1; then
+  notify_msg "Install maim for screenshots (sudo apt install maim)"
+  exit 1
+fi
+
+# Fast direct area-capture mode (used by Super+Shift+S — skips menu & viewer)
+if [[ "${1:-}" == "--area" ]]; then
+  maim -u -f png -s -b 2 -c 0.49,0.97,1.0,0.25 -l | copy_shot
+  if [[ -s "$filepath" ]]; then
+    notify_msg "Screenshot saved & copied to clipboard"
+  else
+    rm -f "$filepath"
+    notify_msg "Screenshot cancelled"
+  fi
+  exit 0
+fi
+
+source "$HOME/.config/rofi/applets/shared/theme.bash"
+theme="$type/$style"
 
 prompt='Screenshot'
 mesg="DIR: ${dir}"
@@ -39,18 +76,6 @@ rofi_cmd() {
     -dmenu -p "$prompt" -mesg "$mesg" -markup-rows -theme "${theme}"
 }
 
-notify_msg() {
-  if command -v dunstify >/dev/null 2>&1; then
-    dunstify -u low --replace=699 "$1"
-  elif command -v notify-send >/dev/null 2>&1; then
-    notify-send -u low -h "string:x-dunst-stack-tag:screenshot" "$1"
-  fi
-}
-
-time=$(date +%Y-%m-%d-%H-%M-%S)
-filepath="${dir}/Screenshot_${time}.png"
-mkdir -p "$dir"
-
 notify_view() {
   if [[ -s "$filepath" ]]; then
     notify_msg "Screenshot saved & copied to clipboard"
@@ -61,15 +86,8 @@ notify_view() {
       fi
     done
   else
+    rm -f "$filepath"
     notify_msg "Screenshot failed or cancelled"
-  fi
-}
-
-copy_shot() {
-  if command -v xclip >/dev/null 2>&1; then
-    tee "$filepath" | xclip -selection clipboard -t image/png
-  else
-    cat > "$filepath"
   fi
 }
 
@@ -79,11 +97,6 @@ countdown() {
     sleep 1
   done
 }
-
-if ! command -v maim >/dev/null 2>&1; then
-  notify_msg "Install maim for screenshots (sudo apt install maim)"
-  exit 1
-fi
 
 chosen="$(echo -e "$option_1\n$option_2\n$option_3\n$option_4\n$option_5" | rofi_cmd)"
 case "$chosen" in
