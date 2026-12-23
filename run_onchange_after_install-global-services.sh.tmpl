@@ -4,10 +4,13 @@ set -u
 command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]] || exit 0
 # resume-playerctld@.service hash: {{ include ".system-files/systemd/resume-playerctld@.service" | sha256sum }}
 
+unit_src="{{ joinPath .chezmoi.sourceDir ".system-files/systemd/resume-playerctld@.service" }}"
+
 echo "Deploying global systemd services..."
-if sudo -n true 2>/dev/null || [[ -t 0 ]]; then
-  sudo cp "{{ joinPath .chezmoi.sourceDir ".system-files/systemd/resume-playerctld@.service" }}" /etc/systemd/system/
-  sudo systemctl daemon-reload
+if (( EUID == 0 )); then
+  cp "$unit_src" /etc/systemd/system/ && systemctl daemon-reload || echo "Warning: failed to install global systemd unit."
+elif command -v sudo >/dev/null 2>&1 && (sudo -n true 2>/dev/null || [[ -t 0 ]]); then
+  sudo cp "$unit_src" /etc/systemd/system/ && sudo systemctl daemon-reload || echo "Warning: failed to install global systemd unit."
 else
   echo "Skipping global systemd unit copy (no interactive sudo). Copy manually if needed."
 fi

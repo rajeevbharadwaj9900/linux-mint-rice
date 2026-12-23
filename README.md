@@ -34,25 +34,30 @@ A complete X11 workstation & rice managed with [chezmoi](https://www.chezmoi.io/
   - GTK-3.0, GTK-4.0, `xsettingsd`, `Tokyonight-Dark` GTK theme, and `Bibata-Modern-Ice` cursor setup
   - Safe manifest backup on install + one-command rollback (`./revert.sh`), optional VM/low-RAM tuning (`./tune.sh`), and machine-local overrides (`~/.config/i3/local.conf`)
 
-## Quick Install (Linux Mint / Debian / Ubuntu / Pop!_OS)
+## Quick Install (Linux Mint / Debian / Ubuntu / LMDE / Pop!_OS)
+
+One-shot install on any fresh Debian-based distro (auto-clones, installs deps/fonts/GTK/cursor, backs up existing configs, and applies dotfiles):
 
 ```bash
-git clone https://github.com/thehopeoftheuniverse/linux-mint-rice.git ~/dotfiles
+curl -fsSL https://raw.githubusercontent.com/rajeevbharadwaj9900/linux-mint-rice/main/install-debian.sh | bash -s -- --picom-v12 --shell
+```
+
+Or clone first and run locally:
+
+```bash
+git clone https://github.com/rajeevbharadwaj9900/linux-mint-rice.git ~/dotfiles
 cd ~/dotfiles
-chmod +x install-debian.sh revert.sh tune.sh check.sh
-./install-debian.sh
+./install-debian.sh --picom-v12 --shell
 ```
 
-Install directly with **Dragon Ball Ultra Instinct** black UI and Zsh as login shell:
+Useful flags:
 
 ```bash
-./install-debian.sh --theme ultra-instinct --shell
-```
-
-To enable full Picom v12+ animations (including elastic `Super + drag` geometry glides) on Linux Mint 22.x / Ubuntu Noble:
-
-```bash
-./install-debian.sh --picom-v12
+./install-debian.sh --dry-run                       # Preview without changing anything
+./install-debian.sh --picom-only                    # Only build/install picom v12.5 & restart picom
+./install-debian.sh --theme ultra-instinct --shell  # Choose theme & set Zsh as login shell
+./install-debian.sh --role server --shell           # Headless/server stack only
+./install-debian.sh --skip-apt                      # Skip apt package installs
 ```
 
 To roll back to your exact pre-install configs:
