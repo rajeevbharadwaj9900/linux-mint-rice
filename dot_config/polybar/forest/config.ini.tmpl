@@ -54,7 +54,7 @@ font-5 = "JetBrainsMono Nerd Font:size=12;3"
 modules-left = launcher sep workspaces sep title
 modules-center = date
 
-modules-right = cpu memory cpu-temp gpu-temp sep {{ if $host.has_battery }}battery_auto {{ end }}volume backlight sep theme-switch powermenu systray
+modules-right = filesystem cpu memory cpu-temp gpu-temp sep {{ if $host.has_battery }}battery_auto {{ end }}volume backlight sep theme-switch powermenu systray
 
 separator =
 dim-value = 1.0
@@ -68,17 +68,17 @@ cursor-scroll = ns-resize
 
 [bar/main-secondary]
 inherit = bar/main
-modules-right = cpu memory cpu-temp gpu-temp sep {{ if $host.has_battery }}battery_auto {{ end }}volume backlight sep theme-switch powermenu
+modules-right = filesystem cpu memory cpu-temp gpu-temp sep {{ if $host.has_battery }}battery_auto {{ end }}volume backlight sep theme-switch powermenu
 
 [bar/minimal]
 inherit = bar/main
 modules-left = launcher sep workspaces
 modules-center = date
-modules-right = cpu memory cpu-temp gpu-temp sep volume theme-switch powermenu systray
+modules-right = filesystem cpu memory cpu-temp gpu-temp sep volume theme-switch powermenu systray
 
 [bar/minimal-secondary]
 inherit = bar/minimal
-modules-right = cpu memory cpu-temp gpu-temp sep volume theme-switch powermenu
+modules-right = filesystem cpu memory cpu-temp gpu-temp sep volume theme-switch powermenu
 
 [settings]
 throttle-output = 5

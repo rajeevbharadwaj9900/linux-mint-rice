@@ -149,7 +149,7 @@ fixed-values = true
 format-mounted = <label-mounted>
 format-mounted-prefix = "󰋊 "
 format-mounted-prefix-foreground = ${color.orange}
-label-mounted = "%used%/%total%"
+label-mounted = "%{A1:~/.config/i3/scripts/open-monitor.sh &:}%used% (%percentage_used%%)%{A}"
 
 [module/workspaces]
 type = custom/script
