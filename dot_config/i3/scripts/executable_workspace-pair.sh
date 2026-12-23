@@ -202,9 +202,9 @@ def switch_out_cmds(idx: int, target_out: str, target_slot: int) -> list[str]:
     ]
 
 
-# i3 focuses the output of the last command, so switch every non-focused output
-# first and finish on the originally focused output to preserve focus.
-final_out = focused_output if focused_output in output_idx else ordered[0]["name"]
+# Always finish focus on the primary output (monitor 1) so workspace switches
+# keep focus/cursor on the primary monitor (paired with mouse_warping none).
+final_out = ordered[0]["name"]
 cmds: list[str] = []
 for idx, out in enumerate(ordered):
     out_name = out["name"]
