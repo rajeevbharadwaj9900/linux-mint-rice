@@ -51,13 +51,8 @@ font-3 = "JetBrainsMono Nerd Font:style=Bold:size=12;3"
 font-4 = "JetBrainsMono Nerd Font:size=15;3"
 font-5 = "JetBrainsMono Nerd Font:size=12;3"
 
-{{ if gt $host.monitor_count 1 -}}
-modules-left = launcher sep i3
-modules-center = title
-{{ else }}
 modules-left = launcher sep i3 sep title
 modules-center = date
-{{ end }}
 
 modules-right = cpu memory sep bluetooth network battery_auto sep volume backlight sep theme-switch powermenu systray
 

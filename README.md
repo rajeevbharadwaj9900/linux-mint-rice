@@ -21,9 +21,11 @@ A complete X11 workstation & rice managed with [chezmoi](https://www.chezmoi.io/
   - **Rofi Launcher & Powermenu Style Pickers** across bundled templates
   - **Visual Thumbnail Wallpaper Picker** (`Super + Shift + W`)
   - **Picom Compositor Profiles** (`full`, `minimal`, `off`) — auto-adapts across Picom v9/v10 (Debian 12 / Mint 21–22), Picom v12+ (animations), and VMs (`xrender` fallback)
-- **Workspace Keybinds (`Alt + 1..9, 0`)**
-  - Switch workspaces with `Alt + 1..0` (`Alt + -` / `Alt + =` for 11–12)
-  - Move focused window with `Alt + Shift + 1..0`
+- **Paired Multi-Monitor Workspaces (`Alt + 1..9`, top row or numpad)**
+  - 9 workspace slots span every monitor: workspaces `1–9` live on the primary display and paired workspaces `10–18` live on the secondary display (18 workspaces total on a dual-monitor setup)
+  - `Alt + N` (or numpad `Alt + KP_N`) switches both displays together to slot `N`; `Alt + Shift + N` moves the focused window to slot `N` on its current monitor
+  - One Polybar per active monitor, each pinned to that monitor's own 9 workspace tabs
+  - Single-monitor machines keep the same 9-slot behavior using workspaces `1–9`
 - **Hardened for Linux Mint, Debian & Any Debian Derivative**
   - Auto-detects Polybar `< 3.7` (rewrites `internal/tray` to legacy tray keys on Debian 12 / Mint 21), monitor outputs, network interfaces, batteries (`BAT0`/`BAT1`), backlights, CPU/GPU sensors, Polkit agents, installed browsers, `bat`/`batcat`, and `fd`/`fdfind`
   - Built-in zero-dependency Python i3 IPC autotiler ([autotiling.py](dot_config/i3/scripts/executable_autotiling.py)) when `i3-autolayout` isn't installed
@@ -55,8 +57,8 @@ To roll back to your exact pre-install configs:
 
 | Action | Keybind |
 | --- | --- |
-| Switch workspace 1–10 | `Alt + 1..0` |
-| Move window to workspace 1–10 | `Alt + Shift + 1..0` |
+| Switch paired workspace slot 1–9 | `Alt + 1..9` (top row or numpad) |
+| Move window to workspace slot 1–9 | `Alt + Shift + 1..9` |
 | Open UI Studio (Themes / Layouts / Effects) | `Super + T` |
 | Visual Wallpaper Picker (thumbnails) | `Super + Shift + W` |
 | Live Keybind Cheatsheet | `Super + F1` |

@@ -192,6 +192,14 @@ def i3_action(action: str, variables: dict[str, str]) -> str:
         match = re.match(r"^move workspace to output (monitor \d)$", action)
         if match:
             action = f"Move workspace to {match.group(1)}"
+        match = re.match(
+            r"^~/.config/i3/scripts/workspace-pair\.sh (go|move) (\d+)$", action
+        )
+        if match:
+            if match.group(1) == "go":
+                action = f"Switch paired workspace slot {match.group(2)}"
+            else:
+                action = f"Move window to workspace slot {match.group(2)}"
 
     if action not in EXACT_ACTIONS.values() and not action.startswith(
         ("Switch to workspace", "Move window to workspace", "Move workspace to",

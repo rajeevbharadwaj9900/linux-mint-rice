@@ -114,39 +114,79 @@ Scope: i3 (including the resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE
 | `Super+b` | Launch browser |
 | `Super+f` | Open the Yazi file manager |
 
-### Workspace keybinds (Alt + 1..0) — Switch to workspace (Alt + 1..0, -, =)
+### Workspace keybinds (Alt + 1..9 paired slots) — Paired workspace switching (Alt + 1..9, top row or numpad). — Each key switches both monitors to the matching workspace slot: — primary output -> workspace N, secondary output -> workspace N+9.
 
 | Keys | Action |
 | --- | --- |
-| `Alt+1` | Switch to workspace 1: Terminals |
-| `Alt+2` | Switch to workspace 2: Browsers |
-| `Alt+3` | Switch to workspace 3: Coding |
-| `Alt+4` | Switch to workspace 4: Communication |
-| `Alt+5` | Switch to workspace 5: Task management |
-| `Alt+6` | Switch to workspace 6: Context |
-| `Alt+7` | Switch to workspace 7 |
-| `Alt+8` | Switch to workspace 8 |
-| `Alt+9` | Switch to workspace 9 |
-| `Alt+0` | Switch to workspace 10 |
-| `Alt+-` | Switch to workspace 11 |
-| `Alt+=` | Switch to workspace 12 |
+| `Alt+1` | Switch paired workspace slot 1 |
+| `Alt+2` | Switch paired workspace slot 2 |
+| `Alt+3` | Switch paired workspace slot 3 |
+| `Alt+4` | Switch paired workspace slot 4 |
+| `Alt+5` | Switch paired workspace slot 5 |
+| `Alt+6` | Switch paired workspace slot 6 |
+| `Alt+7` | Switch paired workspace slot 7 |
+| `Alt+8` | Switch paired workspace slot 8 |
+| `Alt+9` | Switch paired workspace slot 9 |
 
-### Move focused container to workspace (Alt + Shift + 1..0, -, =)
+### Numpad equivalents (NumLock on: KP_1..KP_9 / NumLock off: navigation keys)
 
 | Keys | Action |
 | --- | --- |
-| `Alt+Shift+1` | Move window to workspace 1: Terminals |
-| `Alt+Shift+2` | Move window to workspace 2: Browsers |
-| `Alt+Shift+3` | Move window to workspace 3: Coding |
-| `Alt+Shift+4` | Move window to workspace 4: Communication |
-| `Alt+Shift+5` | Move window to workspace 5: Task management |
-| `Alt+Shift+6` | Move window to workspace 6: Context |
-| `Alt+Shift+7` | Move window to workspace 7 |
-| `Alt+Shift+8` | Move window to workspace 8 |
-| `Alt+Shift+9` | Move window to workspace 9 |
-| `Alt+Shift+0` | Move window to workspace 10 |
-| `Alt+Shift+-` | Move window to workspace 11 |
-| `Alt+Shift+=` | Move window to workspace 12 |
+| `Alt+KP_1` | Switch paired workspace slot 1 |
+| `Alt+KP_End` | Switch paired workspace slot 1 |
+| `Alt+KP_2` | Switch paired workspace slot 2 |
+| `Alt+KP_Down` | Switch paired workspace slot 2 |
+| `Alt+KP_3` | Switch paired workspace slot 3 |
+| `Alt+KP_Next` | Switch paired workspace slot 3 |
+| `Alt+KP_4` | Switch paired workspace slot 4 |
+| `Alt+KP_Left` | Switch paired workspace slot 4 |
+| `Alt+KP_5` | Switch paired workspace slot 5 |
+| `Alt+KP_Begin` | Switch paired workspace slot 5 |
+| `Alt+KP_6` | Switch paired workspace slot 6 |
+| `Alt+KP_Right` | Switch paired workspace slot 6 |
+| `Alt+KP_7` | Switch paired workspace slot 7 |
+| `Alt+KP_Home` | Switch paired workspace slot 7 |
+| `Alt+KP_8` | Switch paired workspace slot 8 |
+| `Alt+KP_Up` | Switch paired workspace slot 8 |
+| `Alt+KP_9` | Switch paired workspace slot 9 |
+| `Alt+KP_Prior` | Switch paired workspace slot 9 |
+
+### Move focused container to workspace slot (Alt + Shift + 1..9, top row or numpad). — The window goes to the slot's workspace on whichever monitor currently has focus.
+
+| Keys | Action |
+| --- | --- |
+| `Alt+Shift+1` | Move window to workspace slot 1 |
+| `Alt+Shift+2` | Move window to workspace slot 2 |
+| `Alt+Shift+3` | Move window to workspace slot 3 |
+| `Alt+Shift+4` | Move window to workspace slot 4 |
+| `Alt+Shift+5` | Move window to workspace slot 5 |
+| `Alt+Shift+6` | Move window to workspace slot 6 |
+| `Alt+Shift+7` | Move window to workspace slot 7 |
+| `Alt+Shift+8` | Move window to workspace slot 8 |
+| `Alt+Shift+9` | Move window to workspace slot 9 |
+
+### Numpad equivalents for moving
+
+| Keys | Action |
+| --- | --- |
+| `Alt+Shift+KP_1` | Move window to workspace slot 1 |
+| `Alt+Shift+KP_End` | Move window to workspace slot 1 |
+| `Alt+Shift+KP_2` | Move window to workspace slot 2 |
+| `Alt+Shift+KP_Down` | Move window to workspace slot 2 |
+| `Alt+Shift+KP_3` | Move window to workspace slot 3 |
+| `Alt+Shift+KP_Next` | Move window to workspace slot 3 |
+| `Alt+Shift+KP_4` | Move window to workspace slot 4 |
+| `Alt+Shift+KP_Left` | Move window to workspace slot 4 |
+| `Alt+Shift+KP_5` | Move window to workspace slot 5 |
+| `Alt+Shift+KP_Begin` | Move window to workspace slot 5 |
+| `Alt+Shift+KP_6` | Move window to workspace slot 6 |
+| `Alt+Shift+KP_Right` | Move window to workspace slot 6 |
+| `Alt+Shift+KP_7` | Move window to workspace slot 7 |
+| `Alt+Shift+KP_Home` | Move window to workspace slot 7 |
+| `Alt+Shift+KP_8` | Move window to workspace slot 8 |
+| `Alt+Shift+KP_Up` | Move window to workspace slot 8 |
+| `Alt+Shift+KP_9` | Move window to workspace slot 9 |
+| `Alt+Shift+KP_Prior` | Move window to workspace slot 9 |
 
 ### Move current workspace to a specific monitor
 
@@ -209,7 +249,7 @@ Overrides in `dot_config/kitty/kitty.conf`; kitty's built-in defaults still appl
 
 | Keys | Action |
 | --- | --- |
-| `Ctrl+Shift+u` | Open URL with hints |
+| `Ctrl+Shift+Alt+u` | Open URL with hints |
 
 ### Tab Navigation Keybindings (Prioritizing Existing)
 

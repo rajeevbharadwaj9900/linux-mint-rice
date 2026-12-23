@@ -166,9 +166,24 @@ if pgrep -u "$UID" -x polybar >/dev/null 2>&1; then
 fi
 
 {{ if gt $host.monitor_count 1 -}}
-polybar -q main -c "$cfg_path" 9>&- &
-polybar -q side -c "$cfg_path" 9>&- &
-polybar -q left -c "$cfg_path" 9>&- &
+# Multi-monitor: one Polybar per active output, each pinned to its own monitor.
+monitors="$(xrandr --query 2>/dev/null | awk '/ connected/{print $1}')"
+[[ -n "${monitors:-}" ]] || monitors="${POLYBAR_MONITOR:-}"
+while IFS= read -r mon; do
+  [[ -n "$mon" ]] || continue
+  case "$bar_mode" in
+    minimal)
+      POLYBAR_MONITOR="$mon" polybar -q minimal -c "$cfg_path" 9>&- &
+      ;;
+    telemetry)
+      POLYBAR_MONITOR="$mon" polybar -q main -c "$cfg_path" 9>&- &
+      POLYBAR_MONITOR="$mon" polybar -q aux -c "$cfg_path" 9>&- &
+      ;;
+    *)
+      POLYBAR_MONITOR="$mon" polybar -q main -c "$cfg_path" 9>&- &
+      ;;
+  esac
+done <<< "$monitors"
 {{- else -}}
 if [[ "$bar_mode" == "minimal" ]]; then
   polybar -q minimal -c "$cfg_path" 9>&- &

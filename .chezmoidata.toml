@@ -26,6 +26,32 @@ screensaver_time = 1200
 suspend_time = 1500
 gpu_vendor = ""
 
+[hosts.gozen]
+dpi = 96
+cursor_size = 26
+rofi_font_size = 10
+rofi_icon_size = "24px"
+rofi_font_size_alt = 12
+polybar_height = 34
+polybar_aux_height = 25
+polybar_tray_size = 16
+scratchpad_size = "1400 830"
+todoist_size = "1600 900"
+touchpad_name = "SYNA32F3:00 06CB:CFC5 Touchpad"
+input_keyboard_1 = "0001:0001"
+input_keyboard_2 = "04f3:42c7"
+has_touchpad = false
+has_numpad = true
+has_battery = false
+monitor_count = 2
+main_monitor_name = "DP-4"
+side_monitor_name = "HDMI-0"
+leftside_monitor_name = ""
+network_interface_name = "wlp5s0"
+screensaver_time = 1200
+suspend_time = 1500
+gpu_vendor = "nvidia"
+
 [hosts."brozi-laptop"]
 dpi = 120
 cursor_size = 26

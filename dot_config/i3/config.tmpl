@@ -84,6 +84,8 @@ exec_always --no-startup-id sh -c 'xinput set-prop "{{ $host.touchpad_name }}" "
 {{- end }}
 
 ### --- Workspace definitions --- ###
+# Paired multi-monitor workspaces: 9 slots across two outputs = 18 workspaces.
+# Primary output shows slots 1..9; secondary output shows paired workspaces 10..18.
 set $ws1 "1: Terminals"
 set $ws2 "2: Browsers"
 set $ws3 "3: Coding"
@@ -96,6 +98,12 @@ set $ws9 "9"
 set $ws10 "10"
 set $ws11 "11"
 set $ws12 "12"
+set $ws13 "13"
+set $ws14 "14"
+set $ws15 "15"
+set $ws16 "16"
+set $ws17 "17"
+set $ws18 "18"
 
 {{ if ne $host.main_monitor_name "" -}}
 workspace $ws1 output $monitor1
@@ -103,22 +111,30 @@ workspace $ws2 output $monitor1
 workspace $ws3 output $monitor1
 workspace $ws4 output $monitor1
 workspace $ws5 output $monitor1
-{{ if gt $host.monitor_count 1 -}}
-workspace $ws6 output $monitor2
-workspace $ws7 output $monitor2
-workspace $ws8 output $monitor2
-workspace $ws9 output $monitor2
-workspace $ws10 output $monitor2
-workspace $ws11 output $monitor3
-workspace $ws12 output $monitor3
-{{- else -}}
 workspace $ws6 output $monitor1
 workspace $ws7 output $monitor1
 workspace $ws8 output $monitor1
 workspace $ws9 output $monitor1
+{{ if gt $host.monitor_count 1 -}}
+workspace $ws10 output $monitor2
+workspace $ws11 output $monitor2
+workspace $ws12 output $monitor2
+workspace $ws13 output $monitor2
+workspace $ws14 output $monitor2
+workspace $ws15 output $monitor2
+workspace $ws16 output $monitor2
+workspace $ws17 output $monitor2
+workspace $ws18 output $monitor2
+{{- else -}}
 workspace $ws10 output $monitor1
 workspace $ws11 output $monitor1
 workspace $ws12 output $monitor1
+workspace $ws13 output $monitor1
+workspace $ws14 output $monitor1
+workspace $ws15 output $monitor1
+workspace $ws16 output $monitor1
+workspace $ws17 output $monitor1
+workspace $ws18 output $monitor1
 {{- end }}
 {{- end }}
 
@@ -204,7 +220,7 @@ bindsym $mod+a focus parent
 bindsym $mod+b exec --no-startup-id ~/.config/i3/scripts/browser.sh
 bindsym $mod+f exec --no-startup-id env LAUNCH_YAZI=1 kitty
 
-### --- Workspace keybinds (Alt + 1..0) --- ###
+### --- Workspace keybinds (Alt + 1..9 paired slots) --- ###
 include ~/.config/i3/normal-no-alt-binds.conf
 
 {{ if gt $host.monitor_count 1 -}}
