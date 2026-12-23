@@ -68,21 +68,72 @@ To roll back to your exact pre-install configs:
 
 ## Keybinds Quick Reference
 
+> **`Super`** = Windows key (`Win`). Workspaces use **`Alt + 1..9`** (not `Win + 1..9`), synced KDE-style across every monitor.
+
+### Workspaces & Monitors
+
 | Action | Keybind |
 | --- | --- |
 | Switch all monitors to workspace 1–9 | `Alt + 1..9` (top row, numpad, or click `1–9` on bar) |
-| Move window to workspace 1–9 (current monitor) | `Alt + Shift + 1..9` |
-| Drag / Resize / Toggle floating | `Super + left-drag` / `Super + right-drag` / `Super + middle-click` |
-| Open UI Studio (Themes / Layouts / Effects) | `Super + T` |
+| Cycle workspace 1–9 across all monitors | Scroll wheel over the workspace bar |
+| Move focused window to workspace 1–9 (current monitor) | `Alt + Shift + 1..9` (or numpad) |
+| Move current workspace to monitor 1 / 2 / 3 | `Super + Ctrl + 1` / `Super + Ctrl + 2` / `Super + Ctrl + 3` |
+
+### Apps, Menus & Rice Controls
+
+| Action | Keybind |
+| --- | --- |
+| App Launcher (`drun` / `run`) | `Super + Space` |
+| Web Search / Calculator | `Super + S` / `Super + Alt + C` |
+| Terminal (`kitty`) | `Super + Enter` |
+| File Manager (`yazi` in kitty) | `Super + F` |
+| Browser | `Super + B` |
+| Clipboard History | `Super + C` |
+| Network Menu / Audio Output Switcher | `Super + N` / `Super + Alt + V` (or right-click bar volume) |
+| Power Menu | `Super + P` |
+| Screenshot | `Print` |
+| UI Studio (Themes / Layouts / Effects) | `Super + T` |
 | Visual Wallpaper Picker (thumbnails) | `Super + Shift + W` |
-| Live Keybind Cheatsheet | `Super + F1` |
-| Dotfiles Health Check (`doctor.sh`) | `Super + F2` |
 | Notification History (Dunst) | `Super + Shift + N` |
 | Toggle Gaps / Toggle Polybar | `Super + Shift + G` / `Super + Shift + B` |
-| App Launcher / Terminal / Files / Browser | `Super + Space` / `Super + Enter` / `Super + F` / `Super + B` |
-| Power Menu / Screenshot | `Super + P` / `Print` |
-| Maximize (Keep Top Bar) / Fullscreen | `Super + Shift + M` / `Super + Shift + F` |
-| Focus / Move Window / Kill | `Super + H/J/K/L` / `Super + Shift + H/J/K/L` / `Super + Q` |
+| Live Keybind Cheatsheet / Health Check (`doctor.sh`) | `Super + F1` / `Super + F2` |
+
+### Window Management & Mouse
+
+| Action | Keybind |
+| --- | --- |
+| Focus window (left / down / up / right) | `Super + H / J / K / L` |
+| Move window (left / down / up / right) | `Super + Shift + H / J / K / L` |
+| Kill focused window | `Super + Q` |
+| Split horizontal / vertical | `Super + X` / `Super + Z` |
+| Layout: stacking / tabbed / toggle split | `Super + Shift + S` / `Super + Shift + T` / `Super + Shift + E` |
+| Maximize (keep top bar) / Fullscreen | `Super + Shift + M` / `Super + Shift + F` |
+| Toggle floating (keyboard / mouse) | `Super + Shift + Space` / `Super + Middle-click` |
+| Switch focus between tiled & floating | `Super + Alt + Space` |
+| Focus parent container | `Super + A` |
+| Drag window (floating & tiled) / Resize floating | `Super + Left-drag` / `Super + Right-drag` |
+| Resize mode (`H/J/K/L` or arrows, `Enter`/`Esc` to exit) | `Super + R` |
+
+### Scratchpads (Pop-up Floating Windows, Lazy-Loaded)
+
+| Action | Keybind |
+| --- | --- |
+| Scratchpad terminal 1 / 2 | `Super + \`` / `Super + Shift + \`` |
+| System monitor (`btop`) | `Super + W` |
+| Floating file manager (`yazi`) | `Super + Alt + F` |
+| System upgrade window | `Super + U` |
+| Audio mixer (`wiremix` / `alsamixer`) | `Super + V` |
+| Music player (`cliamp`) | `Super + M` |
+| Bluetooth (`bluetui`) | `Super + Alt + B` |
+
+### Media, Brightness & i3 Session
+
+| Action | Keybind |
+| --- | --- |
+| Volume up / down / mute / mic mute | `XF86AudioRaiseVolume` / `LowerVolume` / `Mute` / `MicMute` |
+| Play-Pause / Next / Previous track | `XF86AudioPlay` / `XF86AudioNext` / `XF86AudioPrev` |
+| Screen brightness up / down | `XF86MonBrightnessUp` / `XF86MonBrightnessDown` |
+| Reload i3 config / Restart i3 in place | `Super + Shift + C` / `Super + Shift + R` |
 
 The exhaustive, auto-generated list — i3 (including resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE fallback session and Polybar mouse actions — is in **[SHORTCUTS.md](SHORTCUTS.md)**. Regenerate it with `python3 tools/generate-shortcuts.py` after changing a binding.
 
