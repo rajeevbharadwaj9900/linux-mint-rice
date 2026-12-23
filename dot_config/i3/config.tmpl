@@ -14,9 +14,6 @@ set $scrtch_display scratchpad show;
 ### --- Autostart --- ###
 exec --no-startup-id sh -c 'command -v xsettingsd >/dev/null 2>&1 && exec xsettingsd'
 
-# Launch active polybar layout & theme
-exec_always --no-startup-id ~/.config/polybar/launch.sh
-
 # Update dbus environment for systemd user services & portals
 exec --no-startup-id bash -c 'dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP 2>/dev/null || true'
 
@@ -44,11 +41,11 @@ exec --no-startup-id sh -c 'command -v dunst >/dev/null 2>&1 && ! pgrep -u "$UID
 # NetworkManager tray applet if installed and not already running
 exec --no-startup-id sh -c 'command -v nm-applet >/dev/null 2>&1 && ! pgrep -u "$UID" -x nm-applet >/dev/null && exec nm-applet'
 
-# Configure monitor layout safely
-exec_always --no-startup-id ~/.config/scripts/screenlayout/monitor.sh
+# Configure monitor layout safely, then launch active polybar layout & theme
+exec_always --no-startup-id sh -c '[ -x "$HOME/.config/scripts/screenlayout/monitor.sh" ] && "$HOME/.config/scripts/screenlayout/monitor.sh"; exec "$HOME/.config/polybar/launch.sh"'
 
-# Prevent DPMS sleep while media is actively playing
-exec --no-startup-id sh -c 'sleep 1 && exec ~/.config/i3/scripts/smart-audio-idle.sh'
+# Prevent DPMS sleep while media is actively playing (redundant when xidlehook is installed)
+exec --no-startup-id sh -c 'command -v xidlehook >/dev/null 2>&1 && exit 0; sleep 1 && exec ~/.config/i3/scripts/smart-audio-idle.sh'
 
 # Auto-tiling helper (safe no-op if i3-autolayout is not installed)
 exec_always --no-startup-id ~/.config/i3/scripts/autolayout.sh
@@ -84,26 +81,29 @@ exec_always --no-startup-id sh -c 'xinput set-prop "{{ $host.touchpad_name }}" "
 {{- end }}
 
 ### --- Workspace definitions --- ###
-# Paired multi-monitor workspaces: 9 slots across two outputs = 18 workspaces.
-# Primary output shows slots 1..9; secondary output shows paired workspaces 10..18.
-set $ws1 "1: Terminals"
-set $ws2 "2: Browsers"
-set $ws3 "3: Coding"
-set $ws4 "4: Communication"
-set $ws5 "5: Task management"
-set $ws6 "6: Context"
-set $ws7 "7"
-set $ws8 "8"
-set $ws9 "9"
-set $ws10 "10"
-set $ws11 "11"
-set $ws12 "12"
-set $ws13 "13"
-set $ws14 "14"
-set $ws15 "15"
-set $ws16 "16"
-set $ws17 "17"
-set $ws18 "18"
+# KDE-style synced virtual desktops (1..9 across all monitors).
+# Output index idx maps slot N to i3 workspace number 100*idx + N ("<num>:<N>"):
+#   primary   (idx=0): 1:1..9:9     (shown as 1..9 in Polybar)
+#   secondary (idx=1): 101:1..109:9 (shown as 1..9 in Polybar)
+#   tertiary  (idx=2): 201:1..209:9 (managed dynamically by workspace-pair.sh)
+set $ws1 "1:1"
+set $ws2 "2:2"
+set $ws3 "3:3"
+set $ws4 "4:4"
+set $ws5 "5:5"
+set $ws6 "6:6"
+set $ws7 "7:7"
+set $ws8 "8:8"
+set $ws9 "9:9"
+set $ws101 "101:1"
+set $ws102 "102:2"
+set $ws103 "103:3"
+set $ws104 "104:4"
+set $ws105 "105:5"
+set $ws106 "106:6"
+set $ws107 "107:7"
+set $ws108 "108:8"
+set $ws109 "109:9"
 
 {{ if ne $host.main_monitor_name "" -}}
 workspace $ws1 output $monitor1
@@ -115,26 +115,16 @@ workspace $ws6 output $monitor1
 workspace $ws7 output $monitor1
 workspace $ws8 output $monitor1
 workspace $ws9 output $monitor1
-{{ if gt $host.monitor_count 1 -}}
-workspace $ws10 output $monitor2
-workspace $ws11 output $monitor2
-workspace $ws12 output $monitor2
-workspace $ws13 output $monitor2
-workspace $ws14 output $monitor2
-workspace $ws15 output $monitor2
-workspace $ws16 output $monitor2
-workspace $ws17 output $monitor2
-workspace $ws18 output $monitor2
-{{- else -}}
-workspace $ws10 output $monitor1
-workspace $ws11 output $monitor1
-workspace $ws12 output $monitor1
-workspace $ws13 output $monitor1
-workspace $ws14 output $monitor1
-workspace $ws15 output $monitor1
-workspace $ws16 output $monitor1
-workspace $ws17 output $monitor1
-workspace $ws18 output $monitor1
+{{ if and (gt $host.monitor_count 1) (ne $host.side_monitor_name "") -}}
+workspace $ws101 output $monitor2
+workspace $ws102 output $monitor2
+workspace $ws103 output $monitor2
+workspace $ws104 output $monitor2
+workspace $ws105 output $monitor2
+workspace $ws106 output $monitor2
+workspace $ws107 output $monitor2
+workspace $ws108 output $monitor2
+workspace $ws109 output $monitor2
 {{- end }}
 {{- end }}
 
@@ -158,11 +148,12 @@ bindsym XF86AudioPrev exec --no-startup-id playerctl previous
 # Clipboard history popup
 bindsym $mod+c exec --no-startup-id sh -c 'command -v xfce4-popup-clipman >/dev/null 2>&1 && exec xfce4-popup-clipman || exec ~/.config/rofi/scripts/clipboard'
 
-# Mouse + Super to drag floating windows
+# Super + left-drag moves floating & tiled windows; Super + right-drag resizes floating windows
 floating_modifier $mod
+tiling_drag modifier titlebar
+bindsym --whole-window $mod+button2 floating toggle
 focus_wrapping no
 workspace_auto_back_and_forth yes
-tiling_drag modifier titlebar
 
 # Terminal (falls back cleanly if kitty is missing)
 bindsym $mod+Return exec --no-startup-id sh -c 'command -v kitty >/dev/null 2>&1 && exec kitty || exec x-terminal-emulator'
@@ -220,14 +211,20 @@ bindsym $mod+a focus parent
 bindsym $mod+b exec --no-startup-id ~/.config/i3/scripts/browser.sh
 bindsym $mod+f exec --no-startup-id env LAUNCH_YAZI=1 kitty
 
-### --- Workspace keybinds (Alt + 1..9 paired slots) --- ###
+### --- Workspace keybinds (Alt + 1..9 synced across monitors) --- ###
 include ~/.config/i3/normal-no-alt-binds.conf
 
 {{ if gt $host.monitor_count 1 -}}
 # Move current workspace to a specific monitor
+{{ if ne $host.main_monitor_name "" -}}
 bindsym $mod+Control+1 move workspace to output $monitor1
+{{ end -}}
+{{ if ne $host.side_monitor_name "" -}}
 bindsym $mod+Control+2 move workspace to output $monitor2
+{{ end -}}
+{{ if ne $host.leftside_monitor_name "" -}}
 bindsym $mod+Control+3 move workspace to output $monitor3
+{{ end -}}
 {{- end }}
 
 ### --- Window rules --- ###
@@ -267,17 +264,15 @@ for_window [instance="^www.messenger.com$"] layout stacking
 for_window [instance="^web.whatsapp.com$"] layout stacking
 for_window [class="^ferdium$"] layout stacking
 
-exec_always --no-startup-id ~/.config/i3/scripts/scratchpad-init.sh
-
-# Scratchpad binds
-bindsym $mod+grave [class="^1-scrtch$"] $scrtch_display
-bindsym $mod+Shift+grave [class="^2-scrtch$"] $scrtch_display
-bindsym $mod+w [class="^kitty-monitor$"] $scrtch_display
-bindsym $mod+$alt+f [class="^yazi-scrtch$"] $scrtch_display
-bindsym $mod+u [class="^upgrade$"] $scrtch_display
-bindsym $mod+v [class="^wiremix-scrtch$"] $scrtch_display
-bindsym $mod+m [class="^cliamp-scrtch$"] $scrtch_display
-bindsym $mod+$alt+b [class="^bluetui-scrtch$"] $scrtch_display
+# Scratchpad binds (lazy-launched on first press to save idle RAM/CPU)
+bindsym $mod+grave exec --no-startup-id ~/.config/i3/scripts/scratchpad-toggle.sh 1-scrtch
+bindsym $mod+Shift+grave exec --no-startup-id ~/.config/i3/scripts/scratchpad-toggle.sh 2-scrtch
+bindsym $mod+w exec --no-startup-id ~/.config/i3/scripts/open-monitor.sh
+bindsym $mod+$alt+f exec --no-startup-id ~/.config/i3/scripts/scratchpad-toggle.sh yazi-scrtch
+bindsym $mod+u exec --no-startup-id ~/.config/i3/scripts/scratchpad-toggle.sh upgrade
+bindsym $mod+v exec --no-startup-id ~/.config/i3/scripts/scratchpad-toggle.sh wiremix-scrtch
+bindsym $mod+m exec --no-startup-id ~/.config/i3/scripts/scratchpad-toggle.sh cliamp-scrtch
+bindsym $mod+$alt+b exec --no-startup-id ~/.config/i3/scripts/scratchpad-toggle.sh bluetui-scrtch
 
 ### --- Misc keybinds --- ###
 bindsym $mod+Shift+c reload

@@ -51,10 +51,10 @@ font-3 = "JetBrainsMono Nerd Font:style=Bold:size=12;3"
 font-4 = "JetBrainsMono Nerd Font:size=15;3"
 font-5 = "JetBrainsMono Nerd Font:size=12;3"
 
-modules-left = launcher sep i3 sep title
+modules-left = launcher sep workspaces sep title
 modules-center = date
 
-modules-right = cpu memory sep bluetooth network battery_auto sep volume backlight sep theme-switch powermenu systray
+modules-right = cpu memory cpu-temp gpu-temp sep {{ if $host.has_battery }}battery_auto {{ end }}volume backlight sep theme-switch powermenu systray
 
 separator =
 dim-value = 1.0
@@ -66,35 +66,19 @@ enable-ipc = true
 cursor-click = pointer
 cursor-scroll = ns-resize
 
+[bar/main-secondary]
+inherit = bar/main
+modules-right = cpu memory cpu-temp gpu-temp sep {{ if $host.has_battery }}battery_auto {{ end }}volume backlight sep theme-switch powermenu
+
 [bar/minimal]
 inherit = bar/main
-modules-left = launcher sep i3
+modules-left = launcher sep workspaces
 modules-center = date
-modules-right = cpu memory sep network volume theme-switch powermenu systray
+modules-right = cpu memory cpu-temp gpu-temp sep volume theme-switch powermenu systray
 
-[bar/side]
-inherit = bar/main
-monitor = "{{ $host.side_monitor_name }}"
-modules-right =
-modules-left = i3 sep temperature cpu-fan case-fan sep gpu-usage vram gpu-temperature gpu-fan
-modules-center =
-
-[bar/left]
-inherit = bar/main
-monitor = "{{ $host.leftside_monitor_name }}"
-modules-right = sep i3
-modules-left =
-modules-center = date
-
-[bar/aux]
-inherit = bar/main
-monitor = ${env:POLYBAR_MONITOR:}
-height = {{ $host.polybar_aux_height }}
-bottom = true
-offset-y = 0
-modules-right =
-modules-left = temperature sep gpu-usage vram gpu-temperature
-modules-center =
+[bar/minimal-secondary]
+inherit = bar/minimal
+modules-right = cpu memory cpu-temp gpu-temp sep volume theme-switch powermenu
 
 [settings]
 throttle-output = 5

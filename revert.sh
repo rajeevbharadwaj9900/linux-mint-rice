@@ -3,13 +3,18 @@
 set -euo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+STATE_BACKUP_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/linux-mint-rice/backups"
+LEGACY_BACKUP_ROOT="$REPO_DIR/backups"
 BACKUP="${1:-}"
 
 if [[ -z "$BACKUP" ]]; then
-  BACKUP="$(find "$REPO_DIR/backups" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | sort | tail -n1 || true)"
+  BACKUP="$(find "$STATE_BACKUP_ROOT" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | sort | tail -n1 || true)"
+  if [[ -z "$BACKUP" ]]; then
+    BACKUP="$(find "$LEGACY_BACKUP_ROOT" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | sort | tail -n1 || true)"
+  fi
 fi
 [[ -n "$BACKUP" && -d "$BACKUP" && -f "$BACKUP/.manifest" ]] || {
-  echo "No backup found in $REPO_DIR/backups" >&2
+  echo "No backup found in $STATE_BACKUP_ROOT or $LEGACY_BACKUP_ROOT" >&2
   exit 1
 }
 

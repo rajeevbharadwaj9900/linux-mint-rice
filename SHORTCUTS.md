@@ -28,6 +28,12 @@ Scope: i3 (including the resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE
 | --- | --- |
 | `Super+c` | Clipboard history |
 
+### Super + left-drag moves floating & tiled windows; Super + right-drag resizes floating windows
+
+| Keys | Action |
+| --- | --- |
+| `Super+button2` | Toggle floating |
+
 ### Terminal (falls back cleanly if kitty is missing)
 
 | Keys | Action |
@@ -114,79 +120,79 @@ Scope: i3 (including the resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE
 | `Super+b` | Launch browser |
 | `Super+f` | Open the Yazi file manager |
 
-### Workspace keybinds (Alt + 1..9 paired slots) — Paired workspace switching (Alt + 1..9, top row or numpad). — Each key switches both monitors to the matching workspace slot: — primary output -> workspace N, secondary output -> workspace N+9.
+### Workspace keybinds (Alt + 1..9 synced across monitors) — KDE-style synced workspace switching (Alt + 1..9, top row or numpad). — Pressing Alt+N switches ALL active monitors to workspace N: — primary   -> N:N       (1:1..9:9) — secondary -> 100+N:N   (101:1..109:9) — tertiary  -> 200+N:N   (201:1..209:9)
 
 | Keys | Action |
 | --- | --- |
-| `Alt+1` | Switch paired workspace slot 1 |
-| `Alt+2` | Switch paired workspace slot 2 |
-| `Alt+3` | Switch paired workspace slot 3 |
-| `Alt+4` | Switch paired workspace slot 4 |
-| `Alt+5` | Switch paired workspace slot 5 |
-| `Alt+6` | Switch paired workspace slot 6 |
-| `Alt+7` | Switch paired workspace slot 7 |
-| `Alt+8` | Switch paired workspace slot 8 |
-| `Alt+9` | Switch paired workspace slot 9 |
+| `Alt+1` | Switch all monitors to workspace 1 |
+| `Alt+2` | Switch all monitors to workspace 2 |
+| `Alt+3` | Switch all monitors to workspace 3 |
+| `Alt+4` | Switch all monitors to workspace 4 |
+| `Alt+5` | Switch all monitors to workspace 5 |
+| `Alt+6` | Switch all monitors to workspace 6 |
+| `Alt+7` | Switch all monitors to workspace 7 |
+| `Alt+8` | Switch all monitors to workspace 8 |
+| `Alt+9` | Switch all monitors to workspace 9 |
 
 ### Numpad equivalents (NumLock on: KP_1..KP_9 / NumLock off: navigation keys)
 
 | Keys | Action |
 | --- | --- |
-| `Alt+KP_1` | Switch paired workspace slot 1 |
-| `Alt+KP_End` | Switch paired workspace slot 1 |
-| `Alt+KP_2` | Switch paired workspace slot 2 |
-| `Alt+KP_Down` | Switch paired workspace slot 2 |
-| `Alt+KP_3` | Switch paired workspace slot 3 |
-| `Alt+KP_Next` | Switch paired workspace slot 3 |
-| `Alt+KP_4` | Switch paired workspace slot 4 |
-| `Alt+KP_Left` | Switch paired workspace slot 4 |
-| `Alt+KP_5` | Switch paired workspace slot 5 |
-| `Alt+KP_Begin` | Switch paired workspace slot 5 |
-| `Alt+KP_6` | Switch paired workspace slot 6 |
-| `Alt+KP_Right` | Switch paired workspace slot 6 |
-| `Alt+KP_7` | Switch paired workspace slot 7 |
-| `Alt+KP_Home` | Switch paired workspace slot 7 |
-| `Alt+KP_8` | Switch paired workspace slot 8 |
-| `Alt+KP_Up` | Switch paired workspace slot 8 |
-| `Alt+KP_9` | Switch paired workspace slot 9 |
-| `Alt+KP_Prior` | Switch paired workspace slot 9 |
+| `Alt+KP_1` | Switch all monitors to workspace 1 |
+| `Alt+KP_End` | Switch all monitors to workspace 1 |
+| `Alt+KP_2` | Switch all monitors to workspace 2 |
+| `Alt+KP_Down` | Switch all monitors to workspace 2 |
+| `Alt+KP_3` | Switch all monitors to workspace 3 |
+| `Alt+KP_Next` | Switch all monitors to workspace 3 |
+| `Alt+KP_4` | Switch all monitors to workspace 4 |
+| `Alt+KP_Left` | Switch all monitors to workspace 4 |
+| `Alt+KP_5` | Switch all monitors to workspace 5 |
+| `Alt+KP_Begin` | Switch all monitors to workspace 5 |
+| `Alt+KP_6` | Switch all monitors to workspace 6 |
+| `Alt+KP_Right` | Switch all monitors to workspace 6 |
+| `Alt+KP_7` | Switch all monitors to workspace 7 |
+| `Alt+KP_Home` | Switch all monitors to workspace 7 |
+| `Alt+KP_8` | Switch all monitors to workspace 8 |
+| `Alt+KP_Up` | Switch all monitors to workspace 8 |
+| `Alt+KP_9` | Switch all monitors to workspace 9 |
+| `Alt+KP_Prior` | Switch all monitors to workspace 9 |
 
-### Move focused container to workspace slot (Alt + Shift + 1..9, top row or numpad). — The window goes to the slot's workspace on whichever monitor currently has focus.
+### Move focused container to workspace N on the currently focused monitor (Alt + Shift + 1..9)
 
 | Keys | Action |
 | --- | --- |
-| `Alt+Shift+1` | Move window to workspace slot 1 |
-| `Alt+Shift+2` | Move window to workspace slot 2 |
-| `Alt+Shift+3` | Move window to workspace slot 3 |
-| `Alt+Shift+4` | Move window to workspace slot 4 |
-| `Alt+Shift+5` | Move window to workspace slot 5 |
-| `Alt+Shift+6` | Move window to workspace slot 6 |
-| `Alt+Shift+7` | Move window to workspace slot 7 |
-| `Alt+Shift+8` | Move window to workspace slot 8 |
-| `Alt+Shift+9` | Move window to workspace slot 9 |
+| `Alt+Shift+1` | Move window to workspace 1 (current monitor) |
+| `Alt+Shift+2` | Move window to workspace 2 (current monitor) |
+| `Alt+Shift+3` | Move window to workspace 3 (current monitor) |
+| `Alt+Shift+4` | Move window to workspace 4 (current monitor) |
+| `Alt+Shift+5` | Move window to workspace 5 (current monitor) |
+| `Alt+Shift+6` | Move window to workspace 6 (current monitor) |
+| `Alt+Shift+7` | Move window to workspace 7 (current monitor) |
+| `Alt+Shift+8` | Move window to workspace 8 (current monitor) |
+| `Alt+Shift+9` | Move window to workspace 9 (current monitor) |
 
 ### Numpad equivalents for moving
 
 | Keys | Action |
 | --- | --- |
-| `Alt+Shift+KP_1` | Move window to workspace slot 1 |
-| `Alt+Shift+KP_End` | Move window to workspace slot 1 |
-| `Alt+Shift+KP_2` | Move window to workspace slot 2 |
-| `Alt+Shift+KP_Down` | Move window to workspace slot 2 |
-| `Alt+Shift+KP_3` | Move window to workspace slot 3 |
-| `Alt+Shift+KP_Next` | Move window to workspace slot 3 |
-| `Alt+Shift+KP_4` | Move window to workspace slot 4 |
-| `Alt+Shift+KP_Left` | Move window to workspace slot 4 |
-| `Alt+Shift+KP_5` | Move window to workspace slot 5 |
-| `Alt+Shift+KP_Begin` | Move window to workspace slot 5 |
-| `Alt+Shift+KP_6` | Move window to workspace slot 6 |
-| `Alt+Shift+KP_Right` | Move window to workspace slot 6 |
-| `Alt+Shift+KP_7` | Move window to workspace slot 7 |
-| `Alt+Shift+KP_Home` | Move window to workspace slot 7 |
-| `Alt+Shift+KP_8` | Move window to workspace slot 8 |
-| `Alt+Shift+KP_Up` | Move window to workspace slot 8 |
-| `Alt+Shift+KP_9` | Move window to workspace slot 9 |
-| `Alt+Shift+KP_Prior` | Move window to workspace slot 9 |
+| `Alt+Shift+KP_1` | Move window to workspace 1 (current monitor) |
+| `Alt+Shift+KP_End` | Move window to workspace 1 (current monitor) |
+| `Alt+Shift+KP_2` | Move window to workspace 2 (current monitor) |
+| `Alt+Shift+KP_Down` | Move window to workspace 2 (current monitor) |
+| `Alt+Shift+KP_3` | Move window to workspace 3 (current monitor) |
+| `Alt+Shift+KP_Next` | Move window to workspace 3 (current monitor) |
+| `Alt+Shift+KP_4` | Move window to workspace 4 (current monitor) |
+| `Alt+Shift+KP_Left` | Move window to workspace 4 (current monitor) |
+| `Alt+Shift+KP_5` | Move window to workspace 5 (current monitor) |
+| `Alt+Shift+KP_Begin` | Move window to workspace 5 (current monitor) |
+| `Alt+Shift+KP_6` | Move window to workspace 6 (current monitor) |
+| `Alt+Shift+KP_Right` | Move window to workspace 6 (current monitor) |
+| `Alt+Shift+KP_7` | Move window to workspace 7 (current monitor) |
+| `Alt+Shift+KP_Home` | Move window to workspace 7 (current monitor) |
+| `Alt+Shift+KP_8` | Move window to workspace 8 (current monitor) |
+| `Alt+Shift+KP_Up` | Move window to workspace 8 (current monitor) |
+| `Alt+Shift+KP_9` | Move window to workspace 9 (current monitor) |
+| `Alt+Shift+KP_Prior` | Move window to workspace 9 (current monitor) |
 
 ### Move current workspace to a specific monitor
 
@@ -196,7 +202,7 @@ Scope: i3 (including the resize mode), kitty, tmux, Yazi, Neovim, rofi, the XFCE
 | `Super+Ctrl+2` | Move workspace to monitor 2 |
 | `Super+Ctrl+3` | Move workspace to monitor 3 |
 
-### Scratchpad binds
+### Scratchpad binds (lazy-launched on first press to save idle RAM/CPU)
 
 | Keys | Action |
 | --- | --- |
@@ -632,6 +638,10 @@ Bar modules are clickable. Source: `dot_config/polybar/forest/*.ini`.
 | `volume` | right | ~/.config/rofi/scripts/volume & |
 | `bluetooth` | left | bash -c 'command -v blueman-manager >/dev/null && exec blueman-manager \|\| exec ~/.config/polybar/forest/scripts/toggle-bluetooth.sh' |
 | `bluetooth` | right | ~/.config/polybar/forest/scripts/toggle-bluetooth.sh |
+| `workspaces` | up | ~/.config/i3/scripts/workspace-pair.sh prev |
+| `workspaces` | down | ~/.config/i3/scripts/workspace-pair.sh next |
+| `cpu-temp` | left | ~/.config/i3/scripts/open-monitor.sh & |
+| `gpu-temp` | left | ~/.config/i3/scripts/open-monitor.sh & |
 | `updates` | left | sh -c 'command -v mintupdate >/dev/null && exec mintupdate \|\| exec kitty --hold -e sudo apt full-upgrade' |
 | `updates` | right | sh -c 'if [ -x "$HOME/.local/bin/run-topgrade" ]; then env FROM_ROFI=1 kitty --hold -- "$HOME/.local/bin/run-topgrade"; elif command -v topgrade >/dev/null 2>&1; then kitty --hold -e topgrade; else exec kitty --hold -e sudo apt full-upgrade; fi' |
 | `launcher` | left | ~/.config/rofi/scripts/launcher_t1 & |

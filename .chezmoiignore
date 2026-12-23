@@ -8,6 +8,10 @@ README.md
 SHORTCUTS.md
 tools
 tools/**
+backups
+backups/**
+build
+build/**
 check.sh
 tune.sh
 install-debian.sh

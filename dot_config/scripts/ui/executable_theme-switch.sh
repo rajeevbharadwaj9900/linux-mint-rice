@@ -168,14 +168,20 @@ apply_theme() {
     done
   fi
 
-  # 4. Kitty live theme reload
+  # 4. Kitty live theme reload (prune dead sockets left behind after SIGKILL)
   if [[ -f "$kitty_src" ]]; then
     cp "$kitty_src" "$HOME/.config/kitty/current-theme.conf"
-    if command -v kitty >/dev/null 2>&1; then
-      for sock in /tmp/kitty-*; do
-        [[ -S "$sock" ]] && kitty @ --to "unix:$sock" set-colors -a -c "$HOME/.config/kitty/current-theme.conf" >/dev/null 2>&1 || true
-      done
-    fi
+    for sock in /tmp/kitty-*; do
+      [[ -S "$sock" ]] || continue
+      local sock_pid="${sock##*/kitty-}"
+      if [[ -O "$sock" && "$sock_pid" =~ ^[0-9]+$ ]] && ! kill -0 "$sock_pid" 2>/dev/null; then
+        rm -f "$sock"
+        continue
+      fi
+      if command -v kitty >/dev/null 2>&1; then
+        kitty @ --to "unix:$sock" set-colors -a -c "$HOME/.config/kitty/current-theme.conf" >/dev/null 2>&1 || true
+      fi
+    done
     pkill -USR1 -u "$UID" -x kitty 2>/dev/null || true
   fi
 
@@ -231,13 +237,9 @@ apply_bar_layout() {
   local layout_file="$HOME/.config/polybar/forest/layouts/${layout}.ini"
 
   case "$layout" in
-    sleek|floating|minimal)
+    sleek|minimal)
       cp "$layout_file" "$HOME/.config/polybar/forest/current-layout.ini"
       printf '%s\n' "$layout" > "$STATE_DIR/bar-layout"
-      ;;
-    telemetry)
-      cp "$HOME/.config/polybar/forest/layouts/sleek.ini" "$HOME/.config/polybar/forest/current-layout.ini"
-      printf '%s\n' "telemetry" > "$STATE_DIR/bar-layout"
       ;;
     *)
       echo "Unknown bar layout: $layout" >&2
@@ -335,7 +337,7 @@ case "${1:-}" in
 Usage: $(basename "$0") [OPTION]
   --theme <catppuccin-mocha|ultra-instinct|goku-ssj4|tokyo-night|rose-pine|ddlc|bleach-yhwach|sasuke|onimusha|isagi|gojo>
   --cycle | --list | --current
-  --bar <sleek|floating|minimal|telemetry>
+  --bar <sleek|minimal>
   --launcher <type-N/style-M.rasi>
   --powermenu <type-N/style-M.rasi>
   --wallpaper <path>

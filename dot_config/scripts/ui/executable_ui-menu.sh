@@ -60,9 +60,7 @@ case "$main_choice" in
   *"Polybar Layout"*)
     pick=$(printf '%s\n' \
       "$(mark_active sleek "$current_bar")sleek      │ Full-width translucent top bar (Default)" \
-      "$(mark_active floating "$current_bar")floating   │ Detached floating pill bar with accent border" \
-      "$(mark_active minimal "$current_bar")minimal    │ Ultra-clean minimal floating island" \
-      "$(mark_active telemetry "$current_bar")telemetry  │ Top main bar + bottom CPU/GPU telemetry bar" | \
+      "$(mark_active minimal "$current_bar")minimal    │ Ultra-clean minimal floating island" | \
       rofi_menu "Bar Layout" "Choose Polybar layout")
     clean="${pick#✓ }"
     clean="${clean#  }"

@@ -17,15 +17,17 @@ A complete X11 workstation & rice managed with [chezmoi](https://www.chezmoi.io/
     - `onimusha` — **Onimusha (Samanosuke Akechi)** Obsidian Plum (`#09040b` void, royal red-purple `#9d174d`/`#7e22ce` & crimson `#ef4444`/`#dc2626`, 4K wallpaper)
     - `isagi` — **Blue Lock Isagi Yoichi** Midnight Navy (`#05070d` pitch-black navy, electric cyan-blue `#0ea5e9` & deep cobalt `#2563eb`, 4K wallpaper)
     - `gojo` — **Jujutsu Kaisen Satoru Gojo** Void-Indigo (`#090714` void, Limitless violet `#a855f7`/`#9333ea` & Six Eyes neon blue `#38bdf8`/`#3b82f6`, 4K wallpaper)
-  - **4 Polybar Layouts**: `sleek` (full-width translucent top bar with CPU/RAM stats), `floating` (detached pill bar with accent border), `minimal` (clean floating island with CPU/RAM), `telemetry` (top bar + bottom CPU/GPU bar)
-  - **Rofi Launcher & Powermenu Style Pickers** across bundled templates
+  - **2 Polybar Layouts**: `sleek` (full-width translucent top bar) and `minimal` (clean floating island)
+  - **Rofi Launcher & Powermenu Style Pickers** (Top 3 curated launcher styles & Top 3 curated powermenu styles)
   - **Visual Thumbnail Wallpaper Picker** (`Super + Shift + W`)
-  - **Picom Compositor Profiles** (`full`, `minimal`, `off`) — auto-adapts across Picom v9/v10 (Debian 12 / Mint 21–22), Picom v12+ (animations), and VMs (`xrender` fallback)
-- **Paired Multi-Monitor Workspaces (`Alt + 1..9`, top row or numpad)**
-  - 9 workspace slots span every monitor: workspaces `1–9` live on the primary display and paired workspaces `10–18` live on the secondary display (18 workspaces total on a dual-monitor setup)
-  - `Alt + N` (or numpad `Alt + KP_N`) switches both displays together to slot `N`; `Alt + Shift + N` moves the focused window to slot `N` on its current monitor
-  - One Polybar per active monitor, each pinned to that monitor's own 9 workspace tabs
-  - Single-monitor machines keep the same 9-slot behavior using workspaces `1–9`
+  - **Picom Compositor Profiles** (`full`, `minimal`, `off`) — auto-adapts across Picom v9/v10 (Debian 12 / Mint 21–22), Picom v12+ (animations), and VMs (`xrender` fallback); tuned for low idle overhead with lazy-spawned scratchpads
+- **KDE-Style Synced Workspaces (`Alt + 1..9`, top row or numpad)**
+  - Every monitor shares the same 9 workspace numbers (`1–9`): pressing `Alt + N` (or clicking `N` on either Polybar) switches **all** monitors together to workspace `N`
+  - `Alt + Shift + N` moves the focused window to workspace `N` on its current monitor; scrolling the workspace bar cycles `1–9` across all monitors
+  - Top bar keeps things clean: standalone Wi-Fi & Bluetooth buttons are removed, and live CPU & GPU temperature modules (with distinct symbols) are shown right on the bar
+- **Smooth Window Dragging & Animations**
+  - Drag floating or tiled windows with `Super + left-drag`, resize floating windows with `Super + right-drag`, and toggle floating on any window with `Super + middle-click`
+  - Linux Mint 22.x / Ubuntu Noble ships `picom 10.2` (smooth fades only). Pass `--picom-v12` to `./install-debian.sh` to build `yshui/picom v12.5` into `/usr/local/bin/picom` for full open/close/show/hide and `Super + drag` geometry animations (falls back gracefully to apt `picom` if unavailable)
 - **Hardened for Linux Mint, Debian & Any Debian Derivative**
   - Auto-detects Polybar `< 3.7` (rewrites `internal/tray` to legacy tray keys on Debian 12 / Mint 21), monitor outputs, network interfaces, batteries (`BAT0`/`BAT1`), backlights, CPU/GPU sensors, Polkit agents, installed browsers, `bat`/`batcat`, and `fd`/`fdfind`
   - Built-in zero-dependency Python i3 IPC autotiler ([autotiling.py](dot_config/i3/scripts/executable_autotiling.py)) when `i3-autolayout` isn't installed
@@ -47,6 +49,12 @@ Install directly with **Dragon Ball Ultra Instinct** black UI and Zsh as login s
 ./install-debian.sh --theme ultra-instinct --shell
 ```
 
+To enable full Picom v12+ animations (including elastic `Super + drag` geometry glides) on Linux Mint 22.x / Ubuntu Noble:
+
+```bash
+./install-debian.sh --picom-v12
+```
+
 To roll back to your exact pre-install configs:
 
 ```bash
@@ -57,8 +65,9 @@ To roll back to your exact pre-install configs:
 
 | Action | Keybind |
 | --- | --- |
-| Switch paired workspace slot 1–9 | `Alt + 1..9` (top row or numpad) |
-| Move window to workspace slot 1–9 | `Alt + Shift + 1..9` |
+| Switch all monitors to workspace 1–9 | `Alt + 1..9` (top row, numpad, or click `1–9` on bar) |
+| Move window to workspace 1–9 (current monitor) | `Alt + Shift + 1..9` |
+| Drag / Resize / Toggle floating | `Super + left-drag` / `Super + right-drag` / `Super + middle-click` |
 | Open UI Studio (Themes / Layouts / Effects) | `Super + T` |
 | Visual Wallpaper Picker (thumbnails) | `Super + Shift + W` |
 | Live Keybind Cheatsheet | `Super + F1` |

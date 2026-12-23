@@ -151,6 +151,31 @@ format-mounted-prefix = "󰋊 "
 format-mounted-prefix-foreground = ${color.orange}
 label-mounted = "%used%/%total%"
 
+[module/workspaces]
+type = custom/script
+exec = ~/.config/polybar/scripts/workspaces.py
+tail = true
+format = <label>
+label = %output%
+scroll-up = ~/.config/i3/scripts/workspace-pair.sh prev
+scroll-down = ~/.config/i3/scripts/workspace-pair.sh next
+
+[module/cpu-temp]
+type = custom/script
+exec = ~/.config/polybar/scripts/cpu-temp.sh
+interval = 5
+format = <label>
+label = "%output%"
+click-left = ~/.config/i3/scripts/open-monitor.sh &
+
+[module/gpu-temp]
+type = custom/script
+exec = ~/.config/polybar/scripts/gpu-temp.sh
+interval = 10
+format = <label>
+label = "%output%"
+click-left = ~/.config/i3/scripts/open-monitor.sh &
+
 [module/i3]
 type = internal/i3
 pin-workspaces = true
@@ -162,18 +187,15 @@ wrapping-scroll = false
 reverse-scroll = false
 fuzzy-match = true
 
-ws-icon-0 = 10;
-ws-icon-1 = 11;
-ws-icon-2 = 12;
-ws-icon-3 = 1;
-ws-icon-4 = 2;
-ws-icon-5 = 3;
-ws-icon-6 = 4;
-ws-icon-7 = 5;
-ws-icon-8 = 6;󰈙
-ws-icon-9 = 7;󰈙
-ws-icon-10 = 8;
-ws-icon-11 = 9;
+ws-icon-0 = 1;
+ws-icon-1 = 2;
+ws-icon-2 = 3;
+ws-icon-3 = 4;
+ws-icon-4 = 5;
+ws-icon-5 = 6;󰈙
+ws-icon-6 = 7;󰈙
+ws-icon-7 = 8;
+ws-icon-8 = 9;
 ws-icon-default = 
 
 format = <label-state> <label-mode>
@@ -253,52 +275,6 @@ ramp-2 = 
 ramp-3 = 
 ramp-4 = 
 ramp-foreground = ${color.cyan}
-
-[module/gpu-usage]
-type = custom/script
-exec = ~/.config/polybar/forest/scripts/gpu-usage.sh
-interval = 2
-format = <label>
-format-prefix = "󰢮 "
-format-prefix-foreground = ${color.yellow}
-label = "%output%"
-
-[module/gpu-temperature]
-type = custom/script
-exec = ~/.config/polybar/forest/scripts/gpu-temp.sh
-interval = 2
-format = <label>
-format-prefix = " "
-format-prefix-foreground = ${color.cyan}
-label = "%output%"
-
-[module/vram]
-type = custom/script
-exec = ~/.config/polybar/forest/scripts/gpu-vram.sh
-interval = 2
-format = <label>
-format-prefix = " "
-format-prefix-foreground = ${color.blue}
-label = "%output%"
-
-[module/cpu-fan]
-type = custom/script
-exec = ~/.config/polybar/forest/scripts/fan-speed.sh fan2
-interval = 2
-format = <label>
-format-prefix = "󰈐 "
-format-prefix-foreground = ${color.peach}
-label = "CPU: %output%"
-
-[module/case-fan]
-inherit = module/cpu-fan
-exec = ~/.config/polybar/forest/scripts/fan-speed.sh fan1
-label = "Case: %output%"
-
-[module/gpu-fan]
-inherit = module/cpu-fan
-exec = ~/.config/polybar/forest/scripts/gpu-fan.sh
-label = "GPU: %output%"
 
 [module/keyboard]
 type = internal/xkeyboard

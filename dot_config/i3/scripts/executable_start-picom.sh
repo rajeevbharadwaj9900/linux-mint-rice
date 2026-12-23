@@ -12,9 +12,19 @@ EFFECTS=""
 EFFECTS="${EFFECTS:-full}"
 
 pkill -u "$UID" -x picom 2>/dev/null || true
-while pgrep -u "$UID" -x picom >/dev/null 2>&1; do
+tries=0
+while pgrep -u "$UID" -x picom >/dev/null 2>&1 && (( tries < 25 )); do
   sleep 0.1
+  tries=$((tries + 1))
 done
+if pgrep -u "$UID" -x picom >/dev/null 2>&1; then
+  pkill -KILL -u "$UID" -x picom 2>/dev/null || true
+  tries=0
+  while pgrep -u "$UID" -x picom >/dev/null 2>&1 && (( tries < 5 )); do
+    sleep 0.1
+    tries=$((tries + 1))
+  done
+fi
 
 [[ "$EFFECTS" == "off" ]] && exit 0
 
@@ -34,10 +44,16 @@ prepare_config() {
   fi
   # Strip picom v12-only blocks (`animations = (...)`, `rules = (...)`, `animations-exclude = [...]`) for picom < 12
   awk '
-    /^(animations|rules)[[:space:]]*=[[:space:]]*\(/ { skip_paren=1; next }
-    skip_paren { if (/^\)[;]?[[:space:]]*$/) skip_paren=0; next }
-    /^animations-exclude[[:space:]]*=[[:space:]]*\[/ { skip_brack=1; next }
-    skip_brack { if (/^\][;]?[[:space:]]*$/) skip_brack=0; next }
+    /^(animations|rules)[[:space:]]*=[[:space:]]*\(/ {
+      if ($0 !~ /\)[;]?[[:space:]]*(#.*)?$/) skip_paren=1
+      next
+    }
+    skip_paren { if (/^\)[;]?[[:space:]]*(#.*)?$/) skip_paren=0; next }
+    /^animations-exclude[[:space:]]*=[[:space:]]*\[/ {
+      if ($0 !~ /\][;]?[[:space:]]*(#.*)?$/) skip_brack=1
+      next
+    }
+    skip_brack { if (/^\][;]?[[:space:]]*(#.*)?$/) skip_brack=0; next }
     { print }
   ' "$src" > "$CONF_COMPAT"
   printf '%s\n' "$CONF_COMPAT"

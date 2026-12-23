@@ -45,12 +45,16 @@ def recv_msg(conn: socket.socket) -> tuple[int, bytes]:
     return msg_type, body
 
 
-def rpc(sock_path: str, msg_type: int, payload: bytes = b"") -> object:
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as c:
-        c.connect(sock_path)
-        send_msg(c, msg_type, payload)
-        _, body = recv_msg(c)
-        return json.loads(body.decode("utf-8"))
+def connect(sock_path: str) -> socket.socket:
+    c = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    c.connect(sock_path)
+    return c
+
+
+def rpc(conn: socket.socket, msg_type: int, payload: bytes = b"") -> object:
+    send_msg(conn, msg_type, payload)
+    _, body = recv_msg(conn)
+    return json.loads(body.decode("utf-8"))
 
 
 def find_focused(node: dict, parent: dict | None = None) -> tuple[dict | None, dict | None]:
@@ -69,8 +73,7 @@ def main() -> int:
     except Exception:
         return 1
 
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sub:
-        sub.connect(sock_path)
+    with connect(sock_path) as sub, connect(sock_path) as cmd_conn:
         send_msg(sub, SUBSCRIBE, b'["window"]')
         _, ack = recv_msg(sub)
         if not json.loads(ack).get("success"):
@@ -85,8 +88,8 @@ def main() -> int:
             if ev.get("change") not in ("focus", "new"):
                 continue
             try:
-                tree = rpc(sock_path, GET_TREE)
-            except OSError:
+                tree = rpc(cmd_conn, GET_TREE)
+            except (EOFError, OSError):
                 break
             focused, parent = find_focused(tree)
             if not focused or not parent:
@@ -99,10 +102,13 @@ def main() -> int:
             w, h = rect.get("width", 0), rect.get("height", 0)
             if w <= 0 or h <= 0:
                 continue
-            cmd = b"split vertical" if h > w else b"split horizontal"
+            desired = "vertical" if h > w else "horizontal"
+            if parent.get("orientation") == desired:
+                continue
+            cmd = f"split {desired}".encode("ascii")
             try:
-                rpc(sock_path, RUN_COMMAND, cmd)
-            except OSError:
+                rpc(cmd_conn, RUN_COMMAND, cmd)
+            except (EOFError, OSError):
                 break
     return 0
 

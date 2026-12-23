@@ -5,6 +5,12 @@
 #
 ## Applets : MPD (music)
 
+# Require mpc
+if ! command -v mpc >/dev/null 2>&1; then
+	command -v notify-send >/dev/null 2>&1 && notify-send -u normal "MPD" "mpc is not installed"
+	exit 1
+fi
+
 # Import Current Theme
 source "$HOME"/.config/rofi/applets/shared/theme.bash
 theme="$type/$style"

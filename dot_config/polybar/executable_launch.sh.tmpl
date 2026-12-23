@@ -36,15 +36,55 @@ if [[ -z "${CPU_TEMP_PATH:-}" ]]; then
   done
 fi
 
-# Auto-detect primary monitor (honor host config only if that output is connected)
+# Auto-detect active connected monitors (exclude connected-but-off outputs with no WxH+X+Y geometry)
 cfg_mon="{{ $host.main_monitor_name }}"
+ordered_monitors=()
 if command -v xrandr >/dev/null 2>&1; then
-  connected="$(xrandr --query | awk '/ connected/{print $1}')"
-  if [[ -n "$cfg_mon" ]] && grep -qx "$cfg_mon" <<< "$connected"; then
-    export POLYBAR_MONITOR="$cfg_mon"
-  else
-    primary="$(xrandr --query | awk '/ connected primary/{print $1; exit}')"
-    export POLYBAR_MONITOR="${primary:-$(head -n1 <<< "$connected")}"
+  xrandr_out="$(xrandr --query 2>/dev/null || true)"
+  active_primary=""
+  active_list=()
+  while read -r role name; do
+    [[ -n "$name" ]] || continue
+    if [[ "$role" == "primary" && -z "$active_primary" ]]; then
+      active_primary="$name"
+    fi
+    active_list+=("$name")
+  done < <(awk '
+    $2 == "connected" {
+      geom = ($3 == "primary") ? $4 : $3
+      if (geom ~ /^[0-9]+x[0-9]+\+-?[0-9]+\+-?[0-9]+$/) {
+        print ($3 == "primary" ? "primary" : "secondary"), $1
+      }
+    }
+  ' <<< "$xrandr_out")
+
+  # Order primary first: xrandr primary -> host main_monitor_name -> first active output
+  first_mon=""
+  if [[ -n "$active_primary" ]]; then
+    first_mon="$active_primary"
+  elif [[ -n "$cfg_mon" ]]; then
+    for m in "${active_list[@]}"; do
+      if [[ "$m" == "$cfg_mon" ]]; then
+        first_mon="$cfg_mon"
+        break
+      fi
+    done
+  fi
+  if [[ -z "$first_mon" && "${#active_list[@]}" -gt 0 ]]; then
+    first_mon="${active_list[0]}"
+  fi
+
+  if [[ -n "$first_mon" ]]; then
+    ordered_monitors+=("$first_mon")
+    for m in "${active_list[@]}"; do
+      [[ "$m" == "$first_mon" ]] && continue
+      already=0
+      for seen in "${ordered_monitors[@]}"; do
+        [[ "$seen" == "$m" ]] && { already=1; break; }
+      done
+      (( already == 0 )) && ordered_monitors+=("$m")
+    done
+    export POLYBAR_MONITOR="$first_mon"
   fi
 fi
 
@@ -126,20 +166,34 @@ if cfg.exists():
     if not has_bl:
         ct = re.sub(r"\bbacklight\b[ \t]*", "", ct)
     if legacy:
-        ct = re.sub(r"\bsystray\b", "", ct)
+        ct = re.sub(r"[ \t]*\bsystray\b", "", ct)
+
+        def add_legacy_tray(m):
+            section, body = m.group(1), m.group(2).rstrip()
+            if section in ("bar/main", "bar/minimal"):
+                return (
+                    f"[{section}]{body}\n"
+                    "tray-position = right\n"
+                    "tray-maxsize = 16\n"
+                    "tray-padding = 4\n"
+                    "tray-background = ${color.background}\n\n"
+                )
+            if section in ("bar/main-secondary", "bar/minimal-secondary"):
+                return f"[{section}]{body}\ntray-position = none\n\n"
+            return m.group(0)
+
         ct = re.sub(
-            r"^(modules-right\s*=.*)$",
-            r"\1\ntray-position = right\ntray-maxsize = 16\ntray-padding = 4\ntray-background = ${color.background}",
+            r"^\[(bar/[^\]]+)\](.*?)(?=^\[|\Z)",
+            add_legacy_tray,
             ct,
-            count=1,
-            flags=re.M,
+            flags=re.M | re.S,
         )
     cfg.write_text(ct, encoding="utf-8")
 PY
   cfg_path="$compat_dir/config.ini"
 fi
 
-# Read chosen bar mode from UI state (sleek | floating | minimal | telemetry)
+# Read chosen bar mode from UI state (sleek | minimal)
 bar_mode="sleek"
 if [[ -r "$state_dir/bar-layout" ]]; then
   bar_mode="$(tr -d '[:space:]' < "$state_dir/bar-layout")"
@@ -147,14 +201,13 @@ fi
 
 case "${1:-}" in
   --minimal) bar_mode="minimal" ;;
-  --telemetry) bar_mode="telemetry" ;;
-  --floating) bar_mode="floating" ;;
   --sleek) bar_mode="sleek" ;;
 esac
 
 # Terminate already running bar instances (without requiring psmisc/killall)
 pkill -u "$UID" -x polybar 2>/dev/null || true
 pkill -u "$UID" -f "$dir/$style/scripts/updates.sh" 2>/dev/null || true
+pkill -u "$UID" -f "$dir/scripts/workspaces.py" 2>/dev/null || true
 tries=0
 while pgrep -u "$UID" -x polybar >/dev/null 2>&1 && (( tries < 25 )); do
   sleep 0.1
@@ -165,33 +218,33 @@ if pgrep -u "$UID" -x polybar >/dev/null 2>&1; then
   sleep 0.1
 fi
 
-{{ if gt $host.monitor_count 1 -}}
-# Multi-monitor: one Polybar per active output, each pinned to its own monitor.
-monitors="$(xrandr --query 2>/dev/null | awk '/ connected/{print $1}')"
-[[ -n "${monitors:-}" ]] || monitors="${POLYBAR_MONITOR:-}"
-while IFS= read -r mon; do
-  [[ -n "$mon" ]] || continue
-  case "$bar_mode" in
-    minimal)
-      POLYBAR_MONITOR="$mon" polybar -q minimal -c "$cfg_path" 9>&- &
-      ;;
-    telemetry)
-      POLYBAR_MONITOR="$mon" polybar -q main -c "$cfg_path" 9>&- &
-      POLYBAR_MONITOR="$mon" polybar -q aux -c "$cfg_path" 9>&- &
-      ;;
-    *)
-      POLYBAR_MONITOR="$mon" polybar -q main -c "$cfg_path" 9>&- &
-      ;;
-  esac
-done <<< "$monitors"
-{{- else -}}
-if [[ "$bar_mode" == "minimal" ]]; then
-  polybar -q minimal -c "$cfg_path" 9>&- &
-elif [[ "$bar_mode" == "telemetry" ]]; then
-  polybar -q main -c "$cfg_path" 9>&- &
-  polybar -q aux -c "$cfg_path" 9>&- &
-else
-  polybar -q main -c "$cfg_path" 9>&- &
+# Launch one bar per active monitor; only the primary (index 0) hosts systray.
+if [[ "${#ordered_monitors[@]}" -eq 0 && -n "${POLYBAR_MONITOR:-}" ]]; then
+  ordered_monitors=("$POLYBAR_MONITOR")
 fi
-{{- end }}
+
+if [[ "${#ordered_monitors[@]}" -gt 0 ]]; then
+  for idx in "${!ordered_monitors[@]}"; do
+    mon="${ordered_monitors[$idx]}"
+    if (( idx == 0 )); then
+      if [[ "$bar_mode" == "minimal" ]]; then
+        POLYBAR_MONITOR="$mon" polybar -q minimal -c "$cfg_path" 9>&- &
+      else
+        POLYBAR_MONITOR="$mon" polybar -q main -c "$cfg_path" 9>&- &
+      fi
+    else
+      if [[ "$bar_mode" == "minimal" ]]; then
+        POLYBAR_MONITOR="$mon" polybar -q minimal-secondary -c "$cfg_path" 9>&- &
+      else
+        POLYBAR_MONITOR="$mon" polybar -q main-secondary -c "$cfg_path" 9>&- &
+      fi
+    fi
+  done
+else
+  if [[ "$bar_mode" == "minimal" ]]; then
+    polybar -q minimal -c "$cfg_path" 9>&- &
+  else
+    polybar -q main -c "$cfg_path" 9>&- &
+  fi
+fi
 exec 9>&-

@@ -74,8 +74,8 @@ for f in \
   fi
 done
 
-# 6. i3 config validation (when X display is active)
-if command -v i3 >/dev/null 2>&1 && [[ -n "${DISPLAY:-}" ]] && [[ -f "$HOME/.config/i3/config" ]]; then
+# 6. i3 config validation (works headless on i3 4.23+)
+if command -v i3 >/dev/null 2>&1 && [[ -f "$HOME/.config/i3/config" ]]; then
   if i3 -C -c "$HOME/.config/i3/config" >/dev/null 2>&1; then
     ok "i3 config syntax valid"
   else

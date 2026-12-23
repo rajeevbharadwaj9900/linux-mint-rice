@@ -8,6 +8,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_THEME="catppuccin-mocha"
 SKIP_APT=0
 DO_SHELL=0
+BUILD_PICOM_V12=0
 ROLE="desktop"
 
 while [[ $# -gt 0 ]]; do
@@ -15,6 +16,7 @@ while [[ $# -gt 0 ]]; do
     --theme) DEFAULT_THEME="${2:?missing theme}"; shift 2 ;;
     --role) ROLE="${2:?missing role}"; shift 2 ;;
     --shell) DO_SHELL=1; shift ;;
+    --picom-v12) BUILD_PICOM_V12=1; shift ;;
     --skip-apt|--skip-packages) SKIP_APT=1; shift ;;
     -h|--help)
       cat <<EOF
@@ -22,6 +24,7 @@ Usage: ./install-debian.sh [OPTIONS]
   --theme <catppuccin-mocha|ultra-instinct|goku-ssj4|tokyo-night|rose-pine|ddlc|bleach-yhwach|sasuke|onimusha|isagi|gojo>
   --role <desktop|server>
   --shell         Set Zsh as your login shell
+  --picom-v12     Build yshui/picom v12.5 from source into /usr/local/bin/picom (full animations on Mint 22.x/Ubuntu Noble; falls back to apt picom on error)
   --skip-apt      Skip apt package installation
 EOF
       exit 0
@@ -85,6 +88,47 @@ if [[ "$SKIP_APT" -eq 0 ]] && command -v apt-get >/dev/null 2>&1; then
       fi
     done
   fi
+fi
+
+install_picom_v12() {
+  local picom_tag="v12.5"
+
+  if [[ "$SKIP_APT" -eq 0 ]] && command -v apt-get >/dev/null 2>&1; then
+    local build_pkgs=(
+      meson ninja-build cmake pkg-config uthash-dev
+      libconfig-dev libdbus-1-dev libegl-dev libepoxy-dev libev-dev
+      libgl-dev libpcre2-dev libpixman-1-dev
+      libx11-xcb-dev libxcb1-dev libxcb-composite0-dev libxcb-damage0-dev
+      libxcb-dpms0-dev libxcb-glx0-dev libxcb-image0-dev libxcb-present-dev
+      libxcb-randr0-dev libxcb-render0-dev libxcb-render-util0-dev
+      libxcb-shape0-dev libxcb-util-dev libxcb-xfixes0-dev
+      libxext-dev libxcb-icccm4-dev
+    )
+    if ! install_apt_available "${build_pkgs[@]}"; then
+      warn "Could not install picom $picom_tag build dependencies; falling back to apt picom."
+      return 0
+    fi
+  fi
+
+  if ! command -v git >/dev/null 2>&1 || ! command -v meson >/dev/null 2>&1 || ! command -v ninja >/dev/null 2>&1; then
+    warn "Missing git/meson/ninja required to build picom $picom_tag; falling back to apt picom."
+    return 0
+  fi
+
+  (
+    tmp_picom="$(mktemp -d)"
+    trap 'rm -rf "$tmp_picom"' EXIT
+    log "Building picom $picom_tag from source for full animations..."
+    git clone --depth 1 --branch "$picom_tag" https://github.com/yshui/picom.git "$tmp_picom/picom" \
+      && meson setup --buildtype=release "$tmp_picom/picom/build" "$tmp_picom/picom" \
+      && ninja -C "$tmp_picom/picom/build" \
+      && sudo install -Dm755 "$tmp_picom/picom/build/src/picom" /usr/local/bin/picom
+  ) && log "Installed picom $picom_tag to /usr/local/bin/picom" \
+    || warn "Failed to build/install picom $picom_tag; falling back to apt picom."
+}
+
+if [[ "$ROLE" == "desktop" && "$BUILD_PICOM_V12" -eq 1 ]]; then
+  install_picom_v12
 fi
 
 # Create Debian/Mint binary shims in ~/.local/bin
@@ -181,9 +225,11 @@ if ! command -v chezmoi >/dev/null 2>&1; then
   sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
 fi
 
-# Snapshot existing user configs before applying so revert.sh can roll back cleanly
+# Snapshot existing user configs before applying so revert.sh can roll back cleanly.
+# Keep backups outside the chezmoi source tree so symlinks inside them never break chezmoi.
 STAMP="$(date +%Y%m%d-%H%M%S)"
-BACKUP_DIR="$SCRIPT_DIR/backups/$STAMP"
+BACKUP_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/linux-mint-rice/backups"
+BACKUP_DIR="$BACKUP_ROOT/$STAMP"
 mkdir -p "$BACKUP_DIR/.config"
 : > "$BACKUP_DIR/.manifest"
 

@@ -5,6 +5,7 @@
 # This watcher re-runs wallpaper-init.sh so the same chosen image is re-fitted.
 set -u
 
+command -v systemd-detect-virt >/dev/null 2>&1 && systemd-detect-virt -q || exit 0
 command -v feh >/dev/null 2>&1 || exit 0
 command -v xdpyinfo >/dev/null 2>&1 || exit 0
 

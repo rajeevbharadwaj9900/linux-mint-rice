@@ -197,13 +197,26 @@ def i3_action(action: str, variables: dict[str, str]) -> str:
         )
         if match:
             if match.group(1) == "go":
-                action = f"Switch paired workspace slot {match.group(2)}"
+                action = f"Switch all monitors to workspace {match.group(2)}"
             else:
-                action = f"Move window to workspace slot {match.group(2)}"
+                action = f"Move window to workspace {match.group(2)} (current monitor)"
+        match = re.match(
+            r"^~/.config/i3/scripts/workspace-pair\.sh (prev|next)$", action
+        )
+        if match:
+            direction = "previous" if match.group(1) == "prev" else "next"
+            action = f"Switch all monitors to {direction} workspace (1–9)"
+        match = re.match(
+            r"^~/.config/i3/scripts/scratchpad-toggle\.sh (\S+)$", action
+        )
+        if match:
+            action = f"Show scratchpad [{match.group(1)}]"
+        if action == "~/.config/i3/scripts/open-monitor.sh":
+            action = "Show scratchpad [kitty-monitor]"
 
     if action not in EXACT_ACTIONS.values() and not action.startswith(
-        ("Switch to workspace", "Move window to workspace", "Move workspace to",
-         "Open terminal", "Clipboard history", "Stacked layout", "Tabbed layout",
+        ("Switch to workspace", "Switch all monitors to", "Move window to workspace", "Move workspace to",
+         "Show scratchpad", "Open terminal", "Clipboard history", "Stacked layout", "Tabbed layout",
          "Toggle microphone", "doctor.sh", "kitty")
     ):
         parts = action.split(" ", 1)
@@ -245,7 +258,7 @@ def parse_i3() -> list[tuple[str, list[tuple[str, str]]]]:
         if line == "}" and mode:
             mode = None
             continue
-        match = re.match(r"bindsym\s+(?:--release\s+)?(\S+)\s+(.+)$", line)
+        match = re.match(r"bindsym\s+(?:--(?:release|whole-window)\s+)*(\S+)\s+(.+)$", line)
         if not match:
             continue
         keys = i3_keys(match.group(1), variables)
